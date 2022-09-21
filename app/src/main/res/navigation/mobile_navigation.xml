@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/navigation_home">
+    app:startDestination="@+id/navigation_exerciselogger">
 
     <fragment
-        android:id="@+id/navigation_home"
-        android:name="com.example.gymrat.ui.home.HomeFragment"
-        android:label="@string/title_home"
-        tools:layout="@layout/fragment_home" />
+        android:id="@+id/navigation_exerciselogger"
+        android:name="com.example.gymrat.ui.exerciselogger.ExerciseLoggerFragment"
+        android:label="@string/title_exerciselogger"
+        tools:layout="@layout/fragment_exerciselogger" />
 
     <fragment
         android:id="@+id/navigation_dashboard"

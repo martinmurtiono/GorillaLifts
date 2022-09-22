@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.gymrat.databinding.FragmentExerciseloggerBinding
@@ -17,12 +18,14 @@ class ExerciseLoggerFragment : Fragment() {
     // onDestroyView.
     private val binding get() = _binding!!
 
+    private lateinit var bindingS: FragmentExerciseloggerBinding
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val exerciseLoggerViewModel =
+        /*val exerciseLoggerViewModel =
             ViewModelProvider(this).get(ExerciseLoggerViewModel::class.java)
 
         _binding = FragmentExerciseloggerBinding.inflate(inflater, container, false)
@@ -32,8 +35,19 @@ class ExerciseLoggerFragment : Fragment() {
         exerciseLoggerViewModel.text.observe(viewLifecycleOwner) {
             textView.text = it
         }
-        return root
+        return root*/
+        bindingS = FragmentExerciseloggerBinding.inflate(layoutInflater)
+        return bindingS.root
     }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        bindingS.addButton.setOnClickListener {
+            bindingS.exampleDisplayMessage.text = "PLOT HOLE ! "
+        }
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

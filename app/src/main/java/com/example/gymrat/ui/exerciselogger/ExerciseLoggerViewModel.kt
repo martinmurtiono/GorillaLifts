@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 class ExerciseLoggerViewModel : ViewModel() {
 
     private val _text = MutableLiveData<String>().apply {
-        value = "This is home Fragment"
+        value = "Plothole"
     }
     val text: LiveData<String> = _text
 }

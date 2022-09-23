@@ -12,10 +12,10 @@
         tools:layout="@layout/fragment_exerciselogger" />
 
     <fragment
-        android:id="@+id/navigation_dashboard"
-        android:name="com.example.gymrat.ui.dashboard.DashboardFragment"
-        android:label="@string/title_dashboard"
-        tools:layout="@layout/fragment_dashboard" />
+        android:id="@+id/navigation_calculator"
+        android:name="com.example.gymrat.ui.calculator.CalculatorFragment"
+        android:label="@string/title_calculator"
+        tools:layout="@layout/fragment_calculator" />
 
     <fragment
         android:id="@+id/navigation_exercises"

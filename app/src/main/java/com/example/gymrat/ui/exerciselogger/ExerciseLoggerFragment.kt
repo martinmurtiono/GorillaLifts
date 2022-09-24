@@ -1,5 +1,6 @@
 package com.example.gymrat.ui.exerciselogger
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,7 +9,10 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.gymrat.R
 import com.example.gymrat.databinding.FragmentExerciseloggerBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 
 class ExerciseLoggerFragment : Fragment() {
 
@@ -18,34 +22,32 @@ class ExerciseLoggerFragment : Fragment() {
     // onDestroyView.
     private val binding get() = _binding!!
 
-    private lateinit var bindingS: FragmentExerciseloggerBinding
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        /*val exerciseLoggerViewModel =
+        val exerciseLoggerViewModel =
             ViewModelProvider(this).get(ExerciseLoggerViewModel::class.java)
 
         _binding = FragmentExerciseloggerBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        val textView: TextView = binding.textHome
-        exerciseLoggerViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
-        }
-        return root*/
-        bindingS = FragmentExerciseloggerBinding.inflate(layoutInflater)
-        return bindingS.root
-    }
+        // listener for fab
+/*        binding.fab.setOnClickListener {
+            // dialog box
+            val dialogBuilder = AlertDialog.Builder(requireContext())
+            dialogBuilder.setTitle("Enter the number of reps")
+            // makes sure view is using the correct layout
+            val view = layoutInflater.inflate(R.layout.add_alert_layout,null)
+            dialogBuilder.setView(view)
+            // creates the dialog box
+            val alertDialog = dialogBuilder.create()
+            alertDialog.show()
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        bindingS.addButton.setOnClickListener {
-            bindingS.exampleDisplayMessage.text = "PLOT HOLE ! "
-        }
+            //binding.exampleDisplayMessage.text = "PLOTHOLE"
+        }*/
+        return root
     }
 
 

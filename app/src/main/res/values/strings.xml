@@ -3,4 +3,6 @@
     <string name="title_exerciselogger">Exercise Logger</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_exercises">Exercises</string>
+    <string name="add_workout">Add Workout</string>
+    <string name="logger">Logger</string>
 </resources>

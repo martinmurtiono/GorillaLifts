@@ -3,8 +3,8 @@
 
     <item
         android:id="@+id/navigation_exerciselogger"
-        android:icon="@drawable/ic_home_black_24dp"
-        android:title="@string/title_exerciselogger" />
+        android:icon="@drawable/ic_log_black"
+        android:title="@string/logger" />
 
     <item
         android:id="@+id/navigation_dashboard"

@@ -15,7 +15,26 @@
         android:id="@+id/navigation_calculator"
         android:name="com.example.gymrat.ui.calculator.CalculatorFragment"
         android:label="@string/title_calculator"
-        tools:layout="@layout/fragment_calculator" />
+        tools:layout="@layout/fragment_calculator" >
+        <action
+            android:id="@+id/action_navigation_calculator_to_navigation_calculator_rep"
+            app:destination="@id/navigation_calculator_rep" />
+        <action
+            android:id="@+id/action_navigation_calculator_to_navigation_calculator_plate"
+            app:destination="@id/navigation_calculator_plate" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_calculator_rep"
+        android:name="com.example.gymrat.ui.calculator.rep.RepCalculatorFragment"
+        android:label="@string/title_calculator_rep"
+        tools:layout="@layout/fragment_calculator_rep" />
+
+    <fragment
+        android:id="@+id/navigation_calculator_plate"
+        android:name="com.example.gymrat.ui.calculator.plate.PlateCalculatorFragment"
+        android:label="@string/title_calculator_plate"
+        tools:layout="@layout/fragment_calculator_plate" />
 
     <fragment
         android:id="@+id/navigation_exercises"

@@ -3,4 +3,7 @@
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_exercises">Exercises</string>
+    <string name="exercise_name">Name</string>
+    <string name="exercise_link">Link: %1$s</string>
+
 </resources>

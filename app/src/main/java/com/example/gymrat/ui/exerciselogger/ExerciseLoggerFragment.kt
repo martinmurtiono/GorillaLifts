@@ -1,7 +1,9 @@
 package com.example.gymrat.ui.exerciselogger
 
 import android.app.AlertDialog
+import android.content.DialogInterface
 import android.os.Bundle
+import android.text.Layout
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,23 +35,38 @@ class ExerciseLoggerFragment : Fragment() {
         _binding = FragmentExerciseloggerBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        // listener for fab
-/*        binding.fab.setOnClickListener {
-            // dialog box
-            val dialogBuilder = AlertDialog.Builder(requireContext())
-            dialogBuilder.setTitle("Enter the number of reps")
-            // makes sure view is using the correct layout
-            val view = layoutInflater.inflate(R.layout.add_alert_layout,null)
-            dialogBuilder.setView(view)
-            // creates the dialog box
-            val alertDialog = dialogBuilder.create()
-            alertDialog.show()
 
+        // listener for fab
+        binding.fab.setOnClickListener {
+            showAddDialog()
             //binding.exampleDisplayMessage.text = "PLOTHOLE"
-        }*/
+        }
         return root
     }
 
+    // also need to add null functionality
+    private fun showAddDialog() {
+        val builder: androidx.appcompat.app.AlertDialog.Builder = androidx.appcompat.app.AlertDialog.Builder(requireContext())
+        builder.setTitle("Add Workout")
+        //builder.setMessage("Enter the number of reps")
+        builder.setView(R.layout.add_workout_layout)
+
+
+        builder.setPositiveButton("Done", DialogInterface.OnClickListener { dialog, which ->
+            //val text = findViewById(R.id.first_section).text
+            val stringInTextField = R.id.workout.toString()
+            binding.firstSection.text = stringInTextField
+            dialog.dismiss()
+            //throw IllegalStateException("Activity cannot be null")
+        })
+
+        builder.setNegativeButton("Cancel", DialogInterface.OnClickListener { dialog, which ->
+            dialog.dismiss()
+        })
+
+        val alertDialog: androidx.appcompat.app.AlertDialog = builder.create()
+        alertDialog.show()
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

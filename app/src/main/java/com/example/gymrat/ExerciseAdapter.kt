@@ -1,13 +1,15 @@
 package com.example.gymrat
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.gymrat.Exercises
+
 
 
 /**
@@ -17,7 +19,7 @@ import com.example.gymrat.Exercises
 class ExerciseAdapter(
     private val context: Context?,
 ): RecyclerView.Adapter<ExerciseAdapter.ExerciseCardViewHolder>() {
-    // Initialize list of Pokemon
+    // Initialize list of exercises
     var Exercise = Exercises.exercises
 
     /**
@@ -50,5 +52,13 @@ class ExerciseAdapter(
         holder.name?.text = data.name
         val resources = context?.resources
         holder.link?.text = resources?.getString(R.string.exercise_link, data.link)
+
+        // Open url on click
+        holder.image?.setOnClickListener{
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(data.link))
+            context?.startActivity(intent)
+        }
+
+
     }
 }

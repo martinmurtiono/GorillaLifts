@@ -1,13 +1,18 @@
 package com.example.gymrat.ui.exercises
 
+import android.graphics.drawable.ClipDrawable.VERTICAL
 import android.os.Bundle
+import android.text.Layout
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AppCompatActivity
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.example.gymrat.ExerciseAdapter
 import com.example.gymrat.databinding.FragmentExercisesBinding
+import com.example.gymrat.R
 
 class ExercisesFragment : Fragment() {
 
@@ -23,16 +28,15 @@ class ExercisesFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val notificationsViewModel =
+        val exercisesViewModel =
             ViewModelProvider(this).get(ExercisesViewModel::class.java)
 
         _binding = FragmentExercisesBinding.inflate(inflater, container, false)
         val root: View = binding.root
-
-        val textView: TextView = binding.textNotifications
-        notificationsViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
-        }
+        binding.verticalRecyclerView.adapter = ExerciseAdapter(
+            binding.verticalRecyclerView.context
+        )
+        binding.verticalRecyclerView.setHasFixedSize(true)
         return root
     }
 

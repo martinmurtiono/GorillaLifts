@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/navigation_exerciselogger"
-        android:name="com.example.gymrat.ui.exerciselogger.ExerciseLoggerFragment"
+        android:name="com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerFragment"
         android:label="@string/title_exerciselogger"
         tools:layout="@layout/fragment_exerciselogger" >
         <action
@@ -20,7 +20,7 @@
 
     <fragment
         android:id="@+id/navigation_calculator"
-        android:name="com.example.gymrat.ui.calculator.CalculatorFragment"
+        android:name="com.gorillas.gorillalifts.ui.calculator.CalculatorFragment"
         android:label="@string/title_calculator"
         tools:layout="@layout/fragment_calculator" >
         <action
@@ -33,24 +33,24 @@
 
     <fragment
         android:id="@+id/navigation_calculator_rep"
-        android:name="com.example.gymrat.ui.calculator.rep.RepCalculatorFragment"
+        android:name="com.gorillas.gorillalifts.ui.calculator.rep.RepCalculatorFragment"
         android:label="@string/title_calculator_rep"
         tools:layout="@layout/fragment_calculator_rep" />
 
     <fragment
         android:id="@+id/navigation_calculator_plate"
-        android:name="com.example.gymrat.ui.calculator.plate.PlateCalculatorFragment"
+        android:name="com.gorillas.gorillalifts.ui.calculator.plate.PlateCalculatorFragment"
         android:label="@string/title_calculator_plate"
         tools:layout="@layout/fragment_calculator_plate" />
 
     <fragment
         android:id="@+id/navigation_exercises"
-        android:name="com.example.gymrat.ui.exercises.ExercisesFragment"
+        android:name="com.gorillas.gorillalifts.ui.exercises.ExercisesFragment"
         android:label="@string/title_exercises"
         tools:layout="@layout/fragment_exercises" />
     <fragment
         android:id="@+id/addWorkoutFragment"
-        android:name="com.example.gymrat.ui.exerciselogger.fragments.add.addWorkoutFragment"
+        android:name="com.gorillas.gorillalifts.ui.exerciselogger.fragments.add.addWorkoutFragment"
         android:label="Add Workout"
         tools:layout="@layout/fragment_add_workout" >
         <action
@@ -59,7 +59,7 @@
     </fragment>
     <fragment
         android:id="@+id/updateWorkoutFragment"
-        android:name="com.example.gymrat.ui.exerciselogger.fragments.update.updateWorkoutFragment"
+        android:name="com.gorillas.gorillalifts.ui.exerciselogger.fragments.update.updateWorkoutFragment"
         android:label="Update Workout"
         tools:layout="@layout/fragment_update_workout" >
         <action
@@ -67,6 +67,6 @@
             app:destination="@id/navigation_exerciselogger" />
         <argument
             android:name="currentWorkout"
-            app:argType="com.example.gymrat.ui.exerciselogger.model.Workout" />
+            app:argType="com.gorillas.gorillalifts.ui.exerciselogger.model.Workout" />
     </fragment>
 </navigation>

@@ -9,7 +9,14 @@
         android:id="@+id/navigation_exerciselogger"
         android:name="com.example.gymrat.ui.exerciselogger.ExerciseLoggerFragment"
         android:label="@string/title_exerciselogger"
-        tools:layout="@layout/fragment_exerciselogger" />
+        tools:layout="@layout/fragment_exerciselogger" >
+        <action
+            android:id="@+id/action_navigation_exerciselogger_to_addWorkoutFragment"
+            app:destination="@id/addWorkoutFragment" />
+        <action
+            android:id="@+id/action_navigation_exerciselogger_to_updateWorkoutFragment2"
+            app:destination="@id/updateWorkoutFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_calculator"
@@ -41,4 +48,25 @@
         android:name="com.example.gymrat.ui.exercises.ExercisesFragment"
         android:label="@string/title_exercises"
         tools:layout="@layout/fragment_exercises" />
+    <fragment
+        android:id="@+id/addWorkoutFragment"
+        android:name="com.example.gymrat.ui.exerciselogger.fragments.add.addWorkoutFragment"
+        android:label="Add Workout"
+        tools:layout="@layout/fragment_add_workout" >
+        <action
+            android:id="@+id/action_addWorkoutFragment_to_navigation_exerciselogger"
+            app:destination="@id/navigation_exerciselogger" />
+    </fragment>
+    <fragment
+        android:id="@+id/updateWorkoutFragment"
+        android:name="com.example.gymrat.ui.exerciselogger.fragments.update.updateWorkoutFragment"
+        android:label="Update Workout"
+        tools:layout="@layout/fragment_update_workout" >
+        <action
+            android:id="@+id/action_updateWorkoutFragment_to_navigation_exerciselogger"
+            app:destination="@id/navigation_exerciselogger" />
+        <argument
+            android:name="currentWorkout"
+            app:argType="com.example.gymrat.ui.exerciselogger.model.Workout" />
+    </fragment>
 </navigation>

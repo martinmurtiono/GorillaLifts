@@ -11,6 +11,6 @@ data class Workout (
     @PrimaryKey(autoGenerate = true)
     val id: Int,
     val workout: String,
-    val numReps: Int,
     val weight: Int,
+    val numReps: Int
 ): Parcelable

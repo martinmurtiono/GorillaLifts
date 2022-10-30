@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import com.gorillas.gorillalifts.ui.exerciselogger.data.WorkoutDao
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 
+// Abstracts access to multiple data sources
 class WorkoutRepository(private val workoutDao: WorkoutDao) {
     val readAllData: LiveData<List<Workout>> = workoutDao.readAllData()
     suspend fun addWorkout(workout: Workout) {

@@ -1,12 +1,11 @@
 package com.example.gymrat.ui.exerciselogger.fragments.update
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextUtils
+import android.view.*
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -39,6 +38,9 @@ class updateWorkoutFragment : Fragment() {
         view.updateButton.setOnClickListener{
             updateItem()
         }
+
+        //Add menu
+        setHasOptionsMenu(true)
         return view
     }
 
@@ -62,6 +64,29 @@ class updateWorkoutFragment : Fragment() {
     // Checks if inputs are empty
     private fun inputCheck(workout: String, weight: Editable, reps: Editable) : Boolean{
         return !(TextUtils.isEmpty(workout) && weight.isEmpty() && reps.isEmpty())
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
+        inflater.inflate(R.menu.delete_menu, menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if(item.itemId == R.id.menu_delete) {
+            deleteWorkout()
+        }
+        return super.onOptionsItemSelected(item)
+    }
+    private fun deleteWorkout() {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setPositiveButton("Yes"){ _, _->
+            mWorkoutViewModel.deleteWorkout(args.currentWorkout)
+            Toast.makeText(requireContext(), "Successfully removed: ${args.currentWorkout.workout}", Toast.LENGTH_SHORT).show()
+            findNavController().navigate(R.id.action_updateWorkoutFragment_to_navigation_exerciselogger)
+        }
+        builder.setNegativeButton("No"){ _, _-> }
+        builder.setTitle("Delete ${args.currentWorkout.workout}?")
+        builder.setMessage("Are you sure you want to delete ${args.currentWorkout.workout}?")
+        builder.create().show()
     }
 }
 

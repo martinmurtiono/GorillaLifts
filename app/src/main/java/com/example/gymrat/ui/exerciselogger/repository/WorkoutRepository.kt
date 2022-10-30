@@ -13,4 +13,12 @@ class WorkoutRepository(private val workoutDao: WorkoutDao) {
     suspend fun updateWorkout(workout: Workout){
         workoutDao.updateWorkout(workout)
     }
+
+    suspend fun deleteWorkout(workout: Workout){
+        workoutDao.deleteWorkout(workout)
+    }
+
+    suspend fun deleteAllWorkouts(){
+        workoutDao.deleteAllWorkouts()
+    }
 }

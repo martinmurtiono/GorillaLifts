@@ -29,4 +29,16 @@ class WorkoutViewModel(application: Application): AndroidViewModel(application) 
             repository.updateWorkout(workout)
         }
     }
+
+    fun deleteWorkout(workout: Workout){
+        viewModelScope.launch (Dispatchers.IO){
+            repository.deleteWorkout(workout)
+        }
+    }
+
+    fun deleteAllWorkouts(){
+        viewModelScope.launch (Dispatchers.IO){
+            repository.deleteAllWorkouts()
+        }
+    }
 }

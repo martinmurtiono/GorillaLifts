@@ -4,22 +4,20 @@ import androidx.lifecycle.LiveData
 import androidx.room.*
 import com.example.gymrat.ui.exerciselogger.model.Workout
 
+// Proves methods that the rest of app will use to interact with data in workout table
 @Dao
 interface WorkoutDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    fun addWorkout(workout: Workout)
+    suspend fun addWorkout(workout: Workout)
 
     @Update
-    // not have suspend allows this to work
-    fun updateWorkout(workout: Workout)
+    suspend fun updateWorkout(workout: Workout)
 
     @Delete
-    // not have suspend allows this to work
-    fun deleteWorkout(workout: Workout)
+    suspend fun deleteWorkout(workout: Workout)
 
     @Query("DELETE FROM workout_table")
-    // not have suspend allows this to work AND NEED TO FIND OUT WHY
-    fun deleteAllWorkouts()
+    suspend fun deleteAllWorkouts()
 
     @Query("SELECT * FROM workout_table ORDER BY id ASC")
     fun readAllData(): LiveData<List<Workout>>

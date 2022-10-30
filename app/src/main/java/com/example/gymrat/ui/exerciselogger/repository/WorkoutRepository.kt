@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import com.example.gymrat.ui.exerciselogger.data.WorkoutDao
 import com.example.gymrat.ui.exerciselogger.model.Workout
 
+// Abstracts access to multiple data sources
 class WorkoutRepository(private val workoutDao: WorkoutDao) {
     val readAllData: LiveData<List<Workout>> = workoutDao.readAllData()
     suspend fun addWorkout(workout: Workout) {

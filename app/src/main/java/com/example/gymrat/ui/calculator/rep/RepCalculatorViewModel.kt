@@ -5,23 +5,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
 class RepCalculatorViewModel : ViewModel() {
-
-    private var _weight = 0
-    private var _numReps = 0
-
-    fun setWeight(weight: Int) {
-        _weight = weight
-    }
-
-    fun setNumReps(num: Int) {
-        _numReps = num
-    }
-
-    fun getWeight(): Int {
-        return _weight
-    }
-
-    fun getNumReps(): Int {
-        return _numReps
-    }
+    var weight: Int = 0
+    var numReps: Int = 0
 }

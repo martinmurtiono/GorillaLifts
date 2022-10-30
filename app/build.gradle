@@ -4,13 +4,11 @@ plugins {
     // added plugins from video
     id 'kotlin-android-extensions'
     id 'kotlin-kapt'
-    // not sure why this doesn't work or if we eally need
-    //id 'androidx.navigation.safeargs.kotlin'
+    id 'androidx.navigation.safeargs'
 }
 
 android {
     compileSdk 32
-
     defaultConfig {
         applicationId "com.example.gymrat"
         // changed from 21 to 26
@@ -54,6 +52,7 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 
     // added dependencies from video
+    //implementation 'androidx.navigation:navigation-safe-args-gradle-plugin:2.6.0-alpha02'
 
     // Navigation Component
     implementation 'androidx.navigation:navigation-fragment-ktx:2.2.2'

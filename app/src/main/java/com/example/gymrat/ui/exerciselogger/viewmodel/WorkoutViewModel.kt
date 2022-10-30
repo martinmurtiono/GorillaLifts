@@ -1,9 +1,12 @@
-package com.example.gymrat.data
+package com.example.gymrat.ui.exerciselogger.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
+import com.example.gymrat.ui.exerciselogger.data.WorkoutDatabase
+import com.example.gymrat.ui.exerciselogger.repository.WorkoutRepository
+import com.example.gymrat.ui.exerciselogger.model.Workout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -15,9 +18,15 @@ class WorkoutViewModel(application: Application): AndroidViewModel(application) 
         repository = WorkoutRepository(workoutDao)
         readAllData = repository.readAllData
     }
-    fun addWorkout(workout:Workout){
+    fun addWorkout(workout: Workout){
         viewModelScope.launch (Dispatchers.IO){
             repository.addWorkout(workout)
+        }
+    }
+
+    fun updateWorkout(workout:Workout){
+        viewModelScope.launch (Dispatchers.IO){
+            repository.updateWorkout(workout)
         }
     }
 }

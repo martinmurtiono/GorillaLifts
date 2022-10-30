@@ -1,4 +1,4 @@
-package com.example.gymrat.ui.exerciselogger.fragments
+package com.example.gymrat.ui.exerciselogger.fragments.add
 
 import android.os.Bundle
 import android.text.Editable
@@ -9,11 +9,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import com.example.gymrat.R
-import com.example.gymrat.data.Workout
-import com.example.gymrat.data.WorkoutViewModel
+import com.example.gymrat.ui.exerciselogger.model.Workout
+import com.example.gymrat.ui.exerciselogger.viewmodel.WorkoutViewModel
 import kotlinx.android.synthetic.main.fragment_add_workout.*
 import kotlinx.android.synthetic.main.fragment_add_workout.view.*
 

@@ -3,10 +3,11 @@ package com.example.gymrat.ui.exerciselogger
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.findNavController
 
 import androidx.recyclerview.widget.RecyclerView
 import com.example.gymrat.R
-import com.example.gymrat.data.Workout
+import com.example.gymrat.ui.exerciselogger.model.Workout
 import kotlinx.android.synthetic.main.logger_recycler.view.*
 
 class ExerciseLoggerAdapter: RecyclerView.Adapter<ExerciseLoggerAdapter.MyViewHolder>() {
@@ -29,6 +30,11 @@ class ExerciseLoggerAdapter: RecyclerView.Adapter<ExerciseLoggerAdapter.MyViewHo
         holder.itemView.workout_txt.text = currentItem.workout
         holder.itemView.weight_txt.text = currentItem.weight.toString()
         holder.itemView.reps_txt.text = currentItem.numReps.toString()
+
+        holder.itemView.logger_recycler.setOnClickListener {
+            val action = ExerciseLoggerFragmentDirections.actionNavigationExerciseloggerToUpdateWorkoutFragment2(currentItem)
+            holder.itemView.findNavController().navigate(action)
+        }
     }
 
     fun setData(workout: List<Workout>) {

@@ -1,0 +1,16 @@
+package com.example.gymrat.ui.exerciselogger.repository
+
+import androidx.lifecycle.LiveData
+import com.example.gymrat.ui.exerciselogger.data.WorkoutDao
+import com.example.gymrat.ui.exerciselogger.model.Workout
+
+class WorkoutRepository(private val workoutDao: WorkoutDao) {
+    val readAllData: LiveData<List<Workout>> = workoutDao.readAllData()
+    suspend fun addWorkout(workout: Workout) {
+        workoutDao.addWorkout(workout)
+    }
+
+    suspend fun updateWorkout(workout: Workout){
+        workoutDao.updateWorkout(workout)
+    }
+}

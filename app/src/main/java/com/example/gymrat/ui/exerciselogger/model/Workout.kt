@@ -1,9 +1,11 @@
-package com.example.gymrat.data
+package com.example.gymrat.ui.exerciselogger.model
 
+import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import java.util.*
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 @Entity(tableName = "workout_table")
 data class Workout (
     @PrimaryKey(autoGenerate = true)
@@ -11,4 +13,4 @@ data class Workout (
     val workout: String,
     val numReps: Int,
     val weight: Int,
-    )
+): Parcelable

@@ -1,9 +1,10 @@
-package com.example.gymrat.data
+package com.example.gymrat.ui.exerciselogger.data
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.gymrat.ui.exerciselogger.model.Workout
 
 @Database(entities = [Workout::class], version = 1, exportSchema = false)
 abstract class WorkoutDatabase : RoomDatabase() {

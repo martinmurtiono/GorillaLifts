@@ -1,10 +1,19 @@
 <resources>
     <string name="app_name">GymRat</string>
     <string name="title_exerciselogger">Exercise Logger</string>
-    <string name="title_dashboard">Dashboard</string>
+    <string name="title_calculator">Calculator</string>
+    <string name="title_calculator_rep">One Rep Max Calculator</string>
+    <string name="title_calculator_plate">Plate Calculator</string>
     <string name="title_exercises">Exercises</string>
+    <string name="exercise_name">Name</string>
+    <string name="exercise_link">Link: %1$s</string>
+    <string name="link">Link</string>
+    <string name="exercise">Exercise</string>
+    <string name="image">image</string>
     <string name="add_workout">Add Workout</string>
     <string name="logger">Logger</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="calculator_rep_btn">One Rep Max Calculator</string>
+    <string name="calculator_plate_btn">Plate Calculator</string>
+    <string name="rep_weight">Weight:</string>
+    <string name="rep_amount">Number of Reps:</string>
 </resources>

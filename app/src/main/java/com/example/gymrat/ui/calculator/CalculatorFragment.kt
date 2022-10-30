@@ -3,6 +3,7 @@ package com.example.gymrat.ui.calculator
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -26,6 +27,13 @@ class CalculatorFragment : Fragment() {
     // onDestroyView.
     private val binding get() = _binding!!
 
+    var hasInitializedRootView = false
+    private var rootView: View? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -34,27 +42,32 @@ class CalculatorFragment : Fragment() {
         _binding = FragmentCalculatorBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        // navigate to calculators on button clicks
-        binding.repBtn.setOnClickListener {
-            findNavController().navigate(R.id.action_navigation_calculator_to_navigation_calculator_rep)
-        }
-
-        binding.plateButton.setOnClickListener {
-            // TODO: Finish the plate calculator u dumdum
-            //findNavController().navigate(R.id.action_navigation_calculator_to_navigation_calculator_plate)
-        }
+        val fragment: Fragment = childFragmentManager.findFragmentById(R.id.calculator_fragment_container_view) ?: CalculatorButtonsFragment()
+        val transaction = childFragmentManager.beginTransaction()
+        transaction.replace(R.id.calculator_fragment_container_view, fragment)
+        transaction.commit()
 
         return root
-    }
-
-    private fun launchFragment(fragment: Fragment) {
-        val transaction = parentFragmentManager.beginTransaction()
-        transaction.replace(R.id.navigation_calculator, fragment)
-        transaction.commit()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    fun getPersistentView(inflater: LayoutInflater?, container: ViewGroup?, savedInstanceState: Bundle?, layout: Int): View? {
+        if (rootView == null) {
+            // Inflate the layout for this fragment
+            rootView = inflater?.inflate(layout,container,false)
+        } else {
+            // Do not inflate the layout again.
+            // The returned View of onCreateView will be added into the fragment.
+            // However it is not allowed to be added twice even if the parent is same.
+            // So we must remove rootView from the existing parent view group
+            // (it will be added back).
+            (rootView?.getParent() as? ViewGroup)?.removeView(rootView)
+        }
+
+        return rootView
     }
 }

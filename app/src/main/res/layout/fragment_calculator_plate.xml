@@ -6,24 +6,94 @@
     android:layout_height="match_parent"
     tools:context=".ui.calculator.CalculatorFragment">
 
-    <Button
-        android:id="@+id/rep_btn"
+    <TextView
+        android:id="@+id/barbell_weight"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/calculator_rep_btn"
-        android:minWidth="@dimen/calculator_btn_width"
-        app:layout_constraintStart_toStartOf="@id/plate_button"
-        app:layout_constraintBottom_toTopOf="@id/plate_button"/>
-
-    <Button
-        android:id="@+id/plate_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/calculator_plate_btn"
-        android:minWidth="@dimen/calculator_btn_width"
+        android:text="Barbell Weight:"
+        android:textAlignment="textStart"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        android:padding="10dp"
+        />
+
+    <EditText
+        android:id="@+id/input_barbell_weight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Barbell Weight"
+        android:inputType="number"
+        app:layout_constraintLeft_toRightOf="@+id/barbell_weight"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        android:padding="10dp"
+        />
+
+    <TextView
+        android:id="@+id/total_weight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Total Weight:"
+        android:textAlignment="textStart"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/barbell_weight"
+        app:layout_constraintVertical_bias="0.0"
+        android:padding="10dp"
+        />
+
+    <EditText
+        android:id="@+id/input_total_weight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:hint="Total Weight"
+        android:inputType="number"
+        app:layout_constraintLeft_toRightOf="@+id/total_weight"
+        app:layout_constraintTop_toTopOf="@id/total_weight"
+        app:layout_constraintHorizontal_bias="0.0"
+        android:padding="10dp"
+        />
+
+    <Button
+        android:id="@+id/plate_btn_calculate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="100dp"
+        android:text="Calculate"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/total_weight"
+        android:layout_marginTop="20dp"
+        />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="wrap_content"
+        android:layout_height="300dp"
+        android:layout_marginTop="100dp"
+        android:src="@drawable/img_1025"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/plate_btn_calculate" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:text="This is not fully implemented yet. Here is an example of what it might look like:"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@+id/imageView"
+        app:layout_constraintTop_toBottomOf="@+id/plate_btn_calculate"
+        app:layout_constraintVertical_bias="0.546"
+        tools:layout_editor_absoluteX="0dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

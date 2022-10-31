@@ -1,4 +1,4 @@
-package com.gorillas.gorillalifts
+package com.gorillas.gorillalifts.ui.exercises
 
 import android.content.Context
 import android.content.Intent
@@ -9,13 +9,9 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.navigation.Navigation.findNavController
 import androidx.navigation.findNavController
-import androidx.navigation.fragment.NavHostFragment.Companion.findNavController
-import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerFragmentDirections
-import com.gorillas.gorillalifts.ui.exercises.ExercisesFragmentDirections
+import com.gorillas.gorillalifts.R
 
 
 /**

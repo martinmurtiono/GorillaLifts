@@ -1,4 +1,4 @@
-package com.gorillas.gorillalifts
+package com.gorillas.gorillalifts.ui.exercises
 
 import androidx.annotation.DrawableRes
 

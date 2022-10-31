@@ -33,6 +33,9 @@ class ExercisesFragment : Fragment() {
         )
         binding.verticalRecyclerView.setHasFixedSize(true)
         return root
+
+
+
     }
 
     override fun onDestroyView() {

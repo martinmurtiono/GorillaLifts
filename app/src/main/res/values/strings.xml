@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">GymRat</string>
+    <string name="app_name">GorillaLifts</string>
     <string name="title_exerciselogger">Exercise Logger</string>
     <string name="title_calculator">Calculator</string>
     <string name="title_calculator_rep">One Rep Max Calculator</string>

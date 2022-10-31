@@ -10,6 +10,7 @@
 
     // Plus Button
 
+
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab"
         android:layout_width="wrap_content"
@@ -19,8 +20,10 @@
         android:layout_marginBottom="16dp"
         android:contentDescription="Plus FAB"
         android:focusable="true"
-        android:src="@drawable/ic_plus"
+        android:scaleType="center"
+        android:src="@drawable/ic_baseline_add_24"
         app:backgroundTint="@color/purple_500"
+        app:fabSize="normal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

@@ -6,13 +6,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.gorillas.gorillalifts.ExerciseAdapter
 import com.gorillas.gorillalifts.databinding.FragmentExercisesBinding
 
 class ExercisesFragment : Fragment() {
 
     private var _binding: FragmentExercisesBinding? = null
-
 
     // This property is only valid between onCreateView and
     // onDestroyView.

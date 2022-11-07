@@ -1,4 +1,4 @@
-package com.gorillas.gorillalifts
+package com.gorillas.gorillalifts.ui.exercises
 
 import android.content.Context
 import android.content.Intent
@@ -6,10 +6,12 @@ import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
-
+import com.gorillas.gorillalifts.R
 
 
 /**
@@ -30,6 +32,7 @@ class ExerciseAdapter(
         val image: ImageView? = view!!.findViewById(R.id.exercise_image)
         val name: TextView? = view!!.findViewById(R.id.exercise_name)
         val link: TextView? = view!!.findViewById(R.id.exercise_link)
+        val add: Button? = view!!.findViewById(R.id.exercise_add)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExerciseCardViewHolder {
@@ -59,6 +62,14 @@ class ExerciseAdapter(
             context?.startActivity(intent)
         }
 
+        // add Exercise to log
+        holder.add?.setOnClickListener{
+            val action = ExercisesFragmentDirections.actionNavigationExercisesToAddWorkoutFragment()
+            holder.add.findNavController().navigate(action)
+        }
+
 
     }
+
+
 }

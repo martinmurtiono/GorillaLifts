@@ -5,6 +5,7 @@
     <string name="title_calculator_rep">One Rep Max Calculator</string>
     <string name="title_calculator_plate">Plate Calculator</string>
     <string name="title_exercises">Exercises</string>
+    <string name="change_date">Change Date</string>
     <string name="exercise_name">Name</string>
     <string name="exercise_link">Link: %1$s</string>
     <string name="link">Link</string>

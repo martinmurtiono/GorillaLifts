@@ -16,6 +16,9 @@
         <action
             android:id="@+id/action_navigation_exerciselogger_to_updateWorkoutFragment2"
             app:destination="@id/updateWorkoutFragment" />
+        <action
+            android:id="@+id/action_navigation_exerciselogger_to_calendarFragment"
+            app:destination="@id/calendarFragment" />
     </fragment>
 
     <fragment
@@ -47,7 +50,11 @@
         android:id="@+id/navigation_exercises"
         android:name="com.gorillas.gorillalifts.ui.exercises.ExercisesFragment"
         android:label="@string/title_exercises"
-        tools:layout="@layout/fragment_exercises" />
+        tools:layout="@layout/fragment_exercises" >
+        <action
+            android:id="@+id/action_navigation_exercises_to_addWorkoutFragment"
+            app:destination="@id/addWorkoutFragment" />
+    </fragment>
     <fragment
         android:id="@+id/addWorkoutFragment"
         android:name="com.gorillas.gorillalifts.ui.exerciselogger.fragments.add.addWorkoutFragment"
@@ -68,5 +75,13 @@
         <argument
             android:name="currentWorkout"
             app:argType="com.gorillas.gorillalifts.ui.exerciselogger.model.Workout" />
+    </fragment>
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.calendarFragment"
+        android:label="@string/change_date" >
+        <action
+            android:id="@+id/action_calendarFragment_to_navigation_exerciselogger"
+            app:destination="@id/navigation_exerciselogger" />
     </fragment>
 </navigation>

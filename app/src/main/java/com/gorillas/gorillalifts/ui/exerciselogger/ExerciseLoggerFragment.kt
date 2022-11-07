@@ -51,6 +51,10 @@ class ExerciseLoggerFragment : Fragment() {
             findNavController().navigate(R.id.action_navigation_exerciselogger_to_addWorkoutFragment)
         }
 
+        root.fab2.setOnClickListener{
+            findNavController().navigate(R.id.action_navigation_exerciselogger_to_calendarFragment)
+        }
+
         //Add Menu
         setHasOptionsMenu(true)
         return root

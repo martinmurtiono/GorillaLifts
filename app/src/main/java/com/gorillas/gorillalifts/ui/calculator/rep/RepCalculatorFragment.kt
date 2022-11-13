@@ -50,8 +50,10 @@ class RepCalculatorFragment : Fragment() {
                     Toast.LENGTH_LONG
                 ).show()
             } else {
+                // Input Values
                 repCalculatorViewModel.weight = Integer.parseInt(weightString)
                 repCalculatorViewModel.numReps = Integer.parseInt(numRepsString)
+
                 val list = calculate(repCalculatorViewModel.weight, repCalculatorViewModel.numReps)
                 populateTable(list)
             }
@@ -83,6 +85,7 @@ class RepCalculatorFragment : Fragment() {
         val table = binding.repTable
         table.setColumnStretchable(0, true)
 
+        // I hate this, but there is no easy way to make new table rows...
         for (item in list) {
             val row = TableRow(context)
             val percent = TextView(context)

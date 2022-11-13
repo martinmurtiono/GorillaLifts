@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="2dp"
     tools:context=".ui.calculator.CalculatorFragment">
 
     <TextView
         android:id="@+id/barbell_weight"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:padding="10dp"
         android:text="Barbell Weight:"
         android:textAlignment="textStart"
         android:textSize="20sp"
@@ -18,9 +24,7 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.0"
-        android:padding="10dp"
-        />
+        app:layout_constraintVertical_bias="0.0" />
 
     <EditText
         android:id="@+id/input_barbell_weight"
@@ -28,16 +32,16 @@
         android:layout_height="wrap_content"
         android:hint="Barbell Weight"
         android:inputType="number"
-        app:layout_constraintLeft_toRightOf="@+id/barbell_weight"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         android:padding="10dp"
-        />
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintLeft_toRightOf="@+id/barbell_weight"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/total_weight"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:padding="10dp"
         android:text="Total Weight:"
         android:textAlignment="textStart"
         android:textSize="20sp"
@@ -46,9 +50,7 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/barbell_weight"
-        app:layout_constraintVertical_bias="0.0"
-        android:padding="10dp"
-        />
+        app:layout_constraintVertical_bias="0.0" />
 
     <EditText
         android:id="@+id/input_total_weight"
@@ -56,44 +58,113 @@
         android:layout_height="wrap_content"
         android:hint="Total Weight"
         android:inputType="number"
-        app:layout_constraintLeft_toRightOf="@+id/total_weight"
-        app:layout_constraintTop_toTopOf="@id/total_weight"
-        app:layout_constraintHorizontal_bias="0.0"
         android:padding="10dp"
-        />
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintLeft_toRightOf="@+id/total_weight"
+        app:layout_constraintTop_toTopOf="@id/total_weight" />
 
     <Button
         android:id="@+id/plate_btn_calculate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
         android:minWidth="100dp"
         android:text="Calculate"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/total_weight"
-        android:layout_marginTop="20dp"
-        />
+        app:layout_constraintTop_toBottomOf="@+id/total_weight" />
 
     <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="wrap_content"
-        android:layout_height="300dp"
-        android:layout_marginTop="100dp"
-        android:src="@drawable/img_1025"
+        android:id="@+id/barbell"
+        android:layout_width="600dp"
+        android:layout_height="240dp"
+        android:src="@drawable/barbell"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/plate_btn_calculate" />
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="20dp"
-        android:text="This is not fully implemented yet. Here is an example of what it might look like:"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/imageView"
-        app:layout_constraintTop_toBottomOf="@+id/plate_btn_calculate"
-        app:layout_constraintVertical_bias="0.546"
-        tools:layout_editor_absoluteX="0dp" />
+    <LinearLayout
+        android:id="@+id/plate_image_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@+id/barbell"
+        app:layout_constraintEnd_toEndOf="@+id/barbell"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/barbell">
+
+<!--        <ImageView-->
+<!--            android:id="@+id/imageView"-->
+<!--            android:layout_width="39dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:src="@drawable/plate_45lb_20kg" />-->
+
+<!--        <Space-->
+<!--            android:layout_width="8dp"-->
+<!--            android:layout_height="wrap_content" />-->
+
+<!--        <ImageView-->
+<!--            android:id="@+id/imageView"-->
+<!--            android:layout_width="39dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:src="@drawable/plate_35lb_15kg" />-->
+
+<!--        <Space-->
+<!--            android:layout_width="8dp"-->
+<!--            android:layout_height="wrap_content" />-->
+
+<!--        <ImageView-->
+<!--            android:id="@+id/imageView"-->
+<!--            android:layout_width="39dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:src="@drawable/plate_25lb_10kg" />-->
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/plate_weight_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/plate_image_layout">
+
+<!--        <TextView-->
+<!--            android:id="@+id/textView"-->
+<!--            android:layout_width="39dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:gravity="center"-->
+<!--            android:text="45"-->
+<!--            android:textSize="20dp" />-->
+<!--        -->
+<!--        <Space-->
+<!--            android:layout_width="8dp"-->
+<!--            android:layout_height="wrap_content" />-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/textView"-->
+<!--            android:layout_width="39dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:gravity="center"-->
+<!--            android:text="35"-->
+<!--            android:textSize="20dp" />-->
+
+<!--        <Space-->
+<!--            android:layout_width="8dp"-->
+<!--            android:layout_height="wrap_content" />-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/textView"-->
+<!--            android:layout_width="39dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:gravity="center"-->
+<!--            android:text="25"-->
+<!--            android:textSize="20dp" />-->
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

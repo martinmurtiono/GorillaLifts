@@ -51,20 +51,20 @@ class MainActivity : AppCompatActivity() {
         return navController.navigateUp() || super.onSupportNavigateUp()
     }
 
-    // Code to close keyboard after changing focus/clicking elsewhere
+    // Close keyboard after changing focus/clicking elsewhere
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (event.action == MotionEvent.ACTION_DOWN) {
-            val v = currentFocus
-            if (v is EditText) {
+            val view = currentFocus
+            if (view is EditText) {
                 val outRect = Rect()
-                v.getGlobalVisibleRect(outRect)
+                view.getGlobalVisibleRect(outRect)
                 if (!outRect.contains(event.rawX.toInt(), event.rawY.toInt())) {
-                    v.clearFocus()
+                    view.clearFocus()
                     val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-                    imm.hideSoftInputFromWindow(v.windowToken, 0)
+                    imm.hideSoftInputFromWindow(view.windowToken, 0)
                 }
             }
         }
-        return super.dispatchTouchEvent(event)}
-
+        return super.dispatchTouchEvent(event)
+    }
 }

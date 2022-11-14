@@ -22,11 +22,11 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/updateWeight"
+        android:id="@+id/updateSets"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
-        android:hint="Weight"
+        android:hint="Sets"
         android:inputType="number"
         android:minHeight="48dp"
         android:layout_marginTop="24dp"
@@ -47,7 +47,21 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/updateWeight" />
+        app:layout_constraintTop_toBottomOf="@id/updateSets" />
+
+    <EditText
+        android:id="@+id/updateWeight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Weight"
+        android:inputType="number"
+        android:minHeight="48dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/updateReps" />
 
     <Button
         android:id="@+id/updateButton"
@@ -58,6 +72,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/updateReps" />
+        app:layout_constraintTop_toBottomOf="@+id/updateWeight" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

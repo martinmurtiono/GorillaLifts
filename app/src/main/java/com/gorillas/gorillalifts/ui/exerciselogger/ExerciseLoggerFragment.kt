@@ -16,7 +16,8 @@ import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import com.gorillas.gorillalifts.databinding.FragmentExerciseloggerBinding
 import kotlinx.android.synthetic.main.fragment_exerciselogger.view.*
-//import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerAdapter.
+import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerAdapter
+
 
 class ExerciseLoggerFragment : Fragment() {
 

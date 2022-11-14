@@ -9,15 +9,22 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.fragment.app.FragmentManager
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.gorillas.gorillalifts.R
+import com.gorillas.gorillalifts.ui.exercises.currentExercise.curExercise
 
 
 /**
  * Adapter to inflate the appropriate list item layout and populate the view with information
  * from the appropriate data source
  */
+object currentExercise {
+    public var curExercise: CharSequence? = ""
+}
+
+
 class ExerciseAdapter(
     private val context: Context?,
 ): RecyclerView.Adapter<ExerciseAdapter.ExerciseCardViewHolder>() {
@@ -46,7 +53,6 @@ class ExerciseAdapter(
     override fun getItemCount(): Int {  // Return size of the Pokemon list
         return Exercise.size
     }
-
     override fun onBindViewHolder(holder: ExerciseCardViewHolder, position: Int) {
         // Get data at current position
         val data = Exercise[position]
@@ -62,12 +68,13 @@ class ExerciseAdapter(
             context?.startActivity(intent)
         }
 
+
         // add Exercise to log
         holder.add?.setOnClickListener{
+            curExercise = holder.name?.text
             val action = ExercisesFragmentDirections.actionNavigationExercisesToAddWorkoutFragment()
             holder.add.findNavController().navigate(action)
         }
-
 
     }
 

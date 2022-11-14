@@ -12,5 +12,6 @@ data class Workout (
     val id: Int,
     val workout: String,
     val weight: Int,
-    val numReps: Int
+    val numReps: Int,
+    val numSets: Int
 ): Parcelable

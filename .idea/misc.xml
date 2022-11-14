@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="../../../../layout/custom_preview.xml" value="0.1" />
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_baseline_add_24.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_dashboard_black_24dp.xml" value="0.1" />
@@ -16,14 +17,14 @@
         <entry key="app/src/main/res/layout/fragment_calculator_rep.xml" value="0.14175724637681159" />
         <entry key="app/src/main/res/layout/fragment_calendar.xml" value="0.14175724637681159" />
         <entry key="app/src/main/res/layout/fragment_dashboard.xml" value="0.23333333333333334" />
-        <entry key="app/src/main/res/layout/fragment_exerciselogger.xml" value="0.14175724637681159" />
-        <entry key="app/src/main/res/layout/fragment_exercises.xml" value="0.24731903076171877" />
+        <entry key="app/src/main/res/layout/fragment_exerciselogger.xml" value="0.19892582547837412" />
+        <entry key="app/src/main/res/layout/fragment_exercises.xml" value="0.2122894287109375" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.15936737060546877" />
         <entry key="app/src/main/res/layout/fragment_notifications.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_timelinelog.xml" value="0.14175724637681159" />
         <entry key="app/src/main/res/layout/fragment_update_workout.xml" value="0.14175724637681159" />
         <entry key="app/src/main/res/layout/list_card.xml" value="0.27605438232421886" />
-        <entry key="app/src/main/res/layout/logger_recycler.xml" value="0.10157041540020263" />
+        <entry key="app/src/main/res/layout/logger_recycler.xml" value="0.15214261999004638" />
         <entry key="app/src/main/res/layout/rep_item.xml" value="0.14175724637681159" />
         <entry key="app/src/main/res/layout/search_menu.xml" value="0.12487335359675786" />
         <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.23333333333333334" />

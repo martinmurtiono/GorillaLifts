@@ -8,9 +8,15 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.gorillas.gorillalifts.R
 import kotlinx.android.synthetic.main.fragment_calendar.view.*
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.time.LocalDate
+
+object currDate{
+    val date: LocalDate = LocalDate.now()
+}
 
 class calendarFragment : Fragment() {
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -20,9 +26,16 @@ class calendarFragment : Fragment() {
         view.set.setOnClickListener {
             findNavController().navigate(R.id.action_calendarFragment_to_navigation_exerciselogger)
         }
+
+        view.calendarView.setOnDateChangeListener(
+
+        )
         return view
     }
+
+
     override fun onDestroyView() {
         super.onDestroyView()
     }
+
 }

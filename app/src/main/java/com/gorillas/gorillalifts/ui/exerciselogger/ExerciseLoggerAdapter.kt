@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.findNavController
+import androidx.recyclerview.widget.ItemTouchHelper
 
 import androidx.recyclerview.widget.RecyclerView
 import com.gorillas.gorillalifts.R
@@ -26,10 +27,13 @@ class ExerciseLoggerAdapter: RecyclerView.Adapter<ExerciseLoggerAdapter.MyViewHo
     }
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val currentItem = workoutList[position]
-        holder.itemView.id_txt.text = currentItem.id.toString()
+        // hiding id values
+        //holder.itemView.id_txt.text = currentItem.id.toString()
         holder.itemView.workout_txt.text = currentItem.workout
-        holder.itemView.weight_txt.text = currentItem.weight.toString()
+        holder.itemView.sets_txt.text = currentItem.numSets.toString()
         holder.itemView.reps_txt.text = currentItem.numReps.toString()
+        holder.itemView.weight_txt.text = currentItem.weight.toString() + " lb"
+
 
         holder.itemView.logger_recycler.setOnClickListener {
             val action = ExerciseLoggerFragmentDirections.actionNavigationExerciseloggerToUpdateWorkoutFragment2(currentItem)
@@ -41,5 +45,6 @@ class ExerciseLoggerAdapter: RecyclerView.Adapter<ExerciseLoggerAdapter.MyViewHo
         this.workoutList = workout
         notifyDataSetChanged()
     }
+
 
 }

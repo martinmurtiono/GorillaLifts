@@ -40,7 +40,6 @@ class ExerciseLoggerFragment : Fragment() {
         val recyclerView = root.loggerRecycler
         recyclerView.adapter = adapter
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-
         //WorkoutViewModel
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
         mWorkoutViewModel.readAllData.observe(viewLifecycleOwner, Observer { workout ->

@@ -3,6 +3,7 @@ package com.gorillas.gorillalifts.ui.exerciselogger.model
 import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import java.util.Date
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
@@ -12,5 +13,6 @@ data class Workout (
     val id: Int,
     val workout: String,
     val weight: Int,
-    val numReps: Int
+    val numReps: Int,
+    val date: Date
 ): Parcelable

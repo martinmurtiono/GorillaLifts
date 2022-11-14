@@ -13,11 +13,11 @@ import androidx.navigation.fragment.findNavController
 import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
+import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import kotlinx.android.synthetic.main.fragment_add_workout.*
 import kotlinx.android.synthetic.main.fragment_add_workout.view.*
 
 class addWorkoutFragment : Fragment() {
-
     private lateinit var mWorkoutViewModel: WorkoutViewModel
 
     override fun onCreateView(
@@ -29,6 +29,7 @@ class addWorkoutFragment : Fragment() {
 
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
 
+        view.addWorkoutText.setText(currentExercise.curExercise)
         view.addButton.setOnClickListener {
             insertDataToDatabase()
         }
@@ -36,25 +37,27 @@ class addWorkoutFragment : Fragment() {
     }
 
     private fun insertDataToDatabase() {
-        val workout = addWorkout.text.toString()
-        val weight = addWeight.text
+        val workout = addWorkoutText.text.toString()
+        val sets = addSets.text
         val reps = addReps.text
+        val weight = addWeight.text
 
-        if(inputCheck(workout, weight, reps)){
+        if(inputCheck(workout, sets, reps)){
             // Create Workout Object
-            val workout = Workout(0, workout, Integer.parseInt(weight.toString()), Integer.parseInt(reps.toString()))
+            val workout = Workout(0, workout, Integer.parseInt(weight.toString()), Integer.parseInt(reps.toString()),
+                Integer.parseInt(sets.toString()))
             // Add data to database
             mWorkoutViewModel.addWorkout(workout)
             Toast.makeText(requireContext(),  "Successfully added!", Toast.LENGTH_LONG).show()
             findNavController().navigate(R.id.action_addWorkoutFragment_to_navigation_exerciselogger)
         } else {
-            Toast.makeText(requireContext(), "Please fill out all fields", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), "Please fill out all fields.", Toast.LENGTH_LONG).show()
         }
     }
 
     // Checks if inputs are empty
-    private fun inputCheck(workout: String, weight: Editable, reps: Editable) : Boolean{
-        return !(TextUtils.isEmpty(workout) && weight.isEmpty() && reps.isEmpty())
+    private fun inputCheck(workout: String, sets: Editable, reps: Editable) : Boolean{
+        return !(TextUtils.isEmpty(workout) || sets.isEmpty() || reps.isEmpty())
     }
 
 }

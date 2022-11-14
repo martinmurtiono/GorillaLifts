@@ -34,6 +34,7 @@ class updateWorkoutFragment : Fragment() {
         view.updateWorkout.setText(args.currentWorkout.workout)
         view.updateWeight.setText(args.currentWorkout.weight.toString())
         view.updateReps.setText(args.currentWorkout.numReps.toString())
+        view.updateSets.setText(args.currentWorkout.numSets.toString())
 
         view.updateButton.setOnClickListener{
             updateItem()
@@ -46,24 +47,25 @@ class updateWorkoutFragment : Fragment() {
 
     private fun updateItem(){
         val workout = updateWorkout.text.toString()
-        val weight = Integer.parseInt(updateWeight.text.toString())
+        val sets = Integer.parseInt(updateSets.text.toString())
         val reps = Integer.parseInt(updateReps.text.toString())
+        val weight = Integer.parseInt(updateWeight.text.toString())
 
-        if(inputCheck(workout, updateWeight.text, updateReps.text)){
+        if(inputCheck(workout, updateSets.text, updateReps.text, updateWeight.text)){
             // Creates Workout Objects
-            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps)
+            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets)
             // Update Current Workout
             mWorkoutViewModel.updateWorkout(updatedWorkout)
-            Toast.makeText(requireContext(), "Updated Successfully", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Updated Successfully!", Toast.LENGTH_SHORT).show()
             //Navigate Back
             findNavController().navigate(R.id.action_updateWorkoutFragment_to_navigation_exerciselogger)
         } else {
-            Toast.makeText(requireContext(), "Please fill out all fields", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Please fill out all fields.", Toast.LENGTH_SHORT).show()
         }
     }
     // Checks if inputs are empty
-    private fun inputCheck(workout: String, weight: Editable, reps: Editable) : Boolean{
-        return !(TextUtils.isEmpty(workout) && weight.isEmpty() && reps.isEmpty())
+    private fun inputCheck(workout: String, sets: Editable, reps: Editable, weight: Editable) : Boolean{
+        return !(TextUtils.isEmpty(workout) || sets.isEmpty() || reps.isEmpty() || weight.isEmpty())
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -77,10 +79,11 @@ class updateWorkoutFragment : Fragment() {
         return super.onOptionsItemSelected(item)
     }
     private fun deleteWorkout() {
-        val builder = AlertDialog.Builder(requireContext())
+        val builder = AlertDialog.Builder(requireContext()
+        )
         builder.setPositiveButton("Yes"){ _, _->
             mWorkoutViewModel.deleteWorkout(args.currentWorkout)
-            Toast.makeText(requireContext(), "Successfully removed: ${args.currentWorkout.workout}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Successfully deleted: ${args.currentWorkout.workout}", Toast.LENGTH_SHORT).show()
             findNavController().navigate(R.id.action_updateWorkoutFragment_to_navigation_exerciselogger)
         }
         builder.setNegativeButton("No"){ _, _-> }

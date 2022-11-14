@@ -9,7 +9,7 @@
 
 
     <EditText
-        android:id="@+id/addWorkout"
+        android:id="@+id/addWorkoutText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="70dp"
@@ -23,18 +23,18 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/addWeight"
+        android:id="@+id/addSets"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
-        android:hint="Weight"
+        android:hint="Sets"
         android:inputType="number"
         android:minHeight="48dp"
         android:layout_marginTop="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/addWorkout" />
+        app:layout_constraintTop_toBottomOf="@+id/addWorkoutText" />
 
     <EditText
         android:id="@+id/addReps"
@@ -48,7 +48,21 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/addWeight" />
+        app:layout_constraintTop_toBottomOf="@id/addSets" />
+
+    <EditText
+        android:id="@+id/addWeight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:hint="Weight"
+        android:inputType="number"
+        android:minHeight="48dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/addReps" />
 
     <Button
         android:id="@+id/addButton"
@@ -59,5 +73,5 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/addReps" />
+        app:layout_constraintTop_toBottomOf="@+id/addWeight" />
 </androidx.constraintlayout.widget.ConstraintLayout>

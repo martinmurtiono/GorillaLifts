@@ -11,6 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.gorillas.gorillalifts.R
 
 
@@ -32,7 +33,9 @@ class ExerciseAdapter(
         val image: ImageView? = view!!.findViewById(R.id.exercise_image)
         val name: TextView? = view!!.findViewById(R.id.exercise_name)
         val link: TextView? = view!!.findViewById(R.id.exercise_link)
-        val add: Button? = view!!.findViewById(R.id.exercise_add)
+        val group: TextView? = view!!.findViewById(R.id.exercise_group)
+        val add: FloatingActionButton? = view!!.findViewById(R.id.exercise_add2)
+        val video: FloatingActionButton? =  view!!.findViewById(R.id.exercise_video)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExerciseCardViewHolder {
@@ -55,9 +58,10 @@ class ExerciseAdapter(
         holder.name?.text = data.name
         val resources = context?.resources
         holder.link?.text = resources?.getString(R.string.exercise_link, data.link)
+        holder.group?.text = data.group
 
         // Open url on click
-        holder.image?.setOnClickListener{
+        holder.video?.setOnClickListener{
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(data.link))
             context?.startActivity(intent)
         }

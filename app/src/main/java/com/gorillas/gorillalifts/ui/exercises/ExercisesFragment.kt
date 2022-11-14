@@ -2,10 +2,13 @@ package com.gorillas.gorillalifts.ui.exercises
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.databinding.FragmentExercisesBinding
 
 class ExercisesFragment : Fragment() {
@@ -30,8 +33,16 @@ class ExercisesFragment : Fragment() {
             binding.verticalRecyclerView.context
         )
         binding.verticalRecyclerView.setHasFixedSize(true)
+
+        //Add Menu
+        setHasOptionsMenu(true)
         return root
     }
+
+    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater){
+        inflater.inflate(R.menu.search_menu, menu)
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

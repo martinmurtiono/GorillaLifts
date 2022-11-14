@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.fragment.app.FragmentManager
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -112,6 +113,7 @@ class ExerciseAdapter(
             context?.startActivity(intent)
         }
 
+
         // add Exercise to log
         holder.add?.setOnClickListener{
             curExercise = holder.name?.text
@@ -130,7 +132,6 @@ class ExerciseAdapter(
             }
 
         })
-
 
 
 

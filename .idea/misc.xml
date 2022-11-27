@@ -3,24 +3,43 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/Anthony/AndroidStudioProjects/GymRat/app/src/main/res/layout/activity_main.xml" value="0.264" />
+        <entry key="..\:/Users/Anthony/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_add_workout.xml" value="0.264" />
+        <entry key="..\:/Users/Anthony/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_exerciselogger.xml" value="0.264" />
+        <entry key="..\:/Users/Anthony/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_update_workout.xml" value="0.25" />
+        <entry key="..\:/Users/Anthony/AndroidStudioProjects/GymRat/app/src/main/res/layout/logger_recycler.xml" value="0.4" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/barbell.xml" value="0.178" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/barbell1.xml" value="0.1795" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/ic_dashboard_black_24dp.xml" value="0.178" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/ic_delete_black.xml" value="0.178" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/ic_home_black_24dp.xml" value="0.178" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/ic_launcher_background.xml" value="0.178" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/ic_notifications_black_24dp.xml" value="0.178" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/drawable/plate_25lb_10kg.xml" value="0.1615" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/activity_main.xml" value="0.18659420289855072" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_add_workout.xml" value="0.2833333333333333" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_calculator.xml" value="0.3546875" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_calculator_plate.xml" value="0.33" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_calculator_rep.xml" value="0.33" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_calendar.xml" value="0.25" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_exerciselogger.xml" value="0.25" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_exercises.xml" value="0.2833333333333333" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/fragment_update_workout.xml" value="0.33" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/list_card.xml" value="0.2833333333333333" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/logger_recycler.xml" value="0.25" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/layout/rep_item.xml" value="0.24947916666666667" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/menu/bottom_nav_menu.xml" value="0.27897435897435896" />
+        <entry key="..\:/Users/Martin/AndroidStudioProjects/GymRat/app/src/main/res/menu/delete_menu.xml" value="0.25" />
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_dashboard_black_24dp.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_home_black_24dp.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/ic_notifications_black_24dp.xml" value="0.122" />
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.16517079671223958" />
-        <entry key="app/src/main/res/layout/fragment_add_workout.xml" value="0.14175724637681159" />
-        <entry key="app/src/main/res/layout/fragment_calculator_rep.xml" value="0.14175724637681159" />
-        <entry key="app/src/main/res/layout/fragment_calendar.xml" value="0.14175724637681159" />
         <entry key="app/src/main/res/layout/fragment_dashboard.xml" value="0.23333333333333334" />
-        <entry key="app/src/main/res/layout/fragment_exerciselogger.xml" value="0.14175724637681159" />
-        <entry key="app/src/main/res/layout/fragment_exercises.xml" value="0.15057220458984377" />
+        <entry key="app/src/main/res/layout/fragment_exercises.xml" value="0.26490936279296884" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.15936737060546877" />
         <entry key="app/src/main/res/layout/fragment_notifications.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/fragment_timelinelog.xml" value="0.14175724637681159" />
-        <entry key="app/src/main/res/layout/fragment_update_workout.xml" value="0.14175724637681159" />
-        <entry key="app/src/main/res/layout/list_card.xml" value="0.17036132812500002" />
-        <entry key="app/src/main/res/layout/rep_item.xml" value="0.14175724637681159" />
+        <entry key="app/src/main/res/layout/list_card.xml" value="0.25677083333333334" />
         <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.23333333333333334" />
       </map>
     </option>

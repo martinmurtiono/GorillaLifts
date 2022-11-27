@@ -11,10 +11,8 @@ import android.widget.Space
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.gorillas.gorillalifts.MainActivity
 import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.databinding.FragmentCalculatorPlateBinding
-import kotlinx.android.synthetic.main.activity_main.*
 
 class PlateCalculatorFragment : Fragment() {
 

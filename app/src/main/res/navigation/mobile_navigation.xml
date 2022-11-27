@@ -78,7 +78,7 @@
     </fragment>
     <fragment
         android:id="@+id/calendarFragment"
-        android:name="com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.calendarFragment"
+        android:name="com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarFragment"
         android:label="@string/change_date" >
         <action
             android:id="@+id/action_calendarFragment_to_navigation_exerciselogger"

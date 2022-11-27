@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:hint="Weight"
-            android:inputType="number"
+            android:inputType="numberDecimal"
             app:layout_constraintLeft_toRightOf="@+id/rep_weight"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintHorizontal_bias="0.0"

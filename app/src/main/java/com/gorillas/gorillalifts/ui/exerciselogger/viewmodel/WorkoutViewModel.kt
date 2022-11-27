@@ -18,6 +18,10 @@ class WorkoutViewModel(application: Application): AndroidViewModel(application) 
         repository = WorkoutRepository(workoutDao)
         readAllData = repository.readAllData
     }
+    fun getWorkout(date: String): LiveData<List<Workout>> {
+        return repository.getWorkout(date)
+    }
+
     fun addWorkout(workout: Workout){
         viewModelScope.launch (Dispatchers.IO){
             repository.addWorkout(workout)

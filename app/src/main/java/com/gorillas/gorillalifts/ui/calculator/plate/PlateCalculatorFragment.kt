@@ -9,12 +9,12 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.Space
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.gorillas.gorillalifts.MainActivity
 import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.databinding.FragmentCalculatorPlateBinding
-import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.fragment_calculator_plate.*
 
 class PlateCalculatorFragment : Fragment() {
 
@@ -48,13 +48,33 @@ class PlateCalculatorFragment : Fragment() {
             if (plateCalculatorViewModel.plates.isNotEmpty()) {
                 clearViews()
             }
-            // Input values
-            val barbellWeight = Integer.parseInt(binding.inputBarbellWeight.text.toString())
-            val totalWeight = Integer.parseInt(binding.inputTotalWeight.text.toString())
 
-            val plates = calculatePlates(barbellWeight, totalWeight)
-            plateCalculatorViewModel.plates = plates
-            createPlateImageViews(plates)
+            val barbellWeightString = binding.inputBarbellWeight.text.toString()
+            val totalWeightString = binding.inputTotalWeight.text.toString()
+
+            // Input values
+            if (barbellWeightString.isEmpty() || totalWeightString.isEmpty()) {
+                Toast.makeText(
+                    context,
+                    "Enter a valid value.",
+                    Toast.LENGTH_LONG
+                ).show()
+            } else {
+                val barbellWeight = barbellWeightString.toInt()
+                val totalWeight = totalWeightString.toInt()
+
+                if (barbellWeight > 9999 || totalWeight > 9999) {
+                    Toast.makeText(
+                        context,
+                        "Please enter a lower value.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else {
+                    val plates = calculatePlates(barbellWeight, totalWeight)
+                    plateCalculatorViewModel.plates = plates
+                    createPlateImageViews(plates)
+                }
+            }
         }
 
         return root

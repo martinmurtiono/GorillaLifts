@@ -12,11 +12,13 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.gorillas.gorillalifts.R
+import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import com.gorillas.gorillalifts.databinding.FragmentExerciseloggerBinding
 import kotlinx.android.synthetic.main.fragment_exerciselogger.view.*
 import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerAdapter
+import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
 
 
 class ExerciseLoggerFragment : Fragment() {
@@ -37,6 +39,8 @@ class ExerciseLoggerFragment : Fragment() {
         val exerciseLoggerViewModel =
             ViewModelProvider(this).get(ExerciseLoggerViewModel::class.java)
 
+        val sharedViewModel = ViewModelProvider(requireActivity())[SharedViewModel::class.java]
+
         _binding = FragmentExerciseloggerBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
@@ -48,9 +52,17 @@ class ExerciseLoggerFragment : Fragment() {
 
         //WorkoutViewModel
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
-        mWorkoutViewModel.readAllData.observe(viewLifecycleOwner, Observer { workout ->
-            adapter.setData(workout)
-        })
+        // Show workouts for specific date, or all based on isDateSelected
+        if (sharedViewModel.isDateSelected) {
+            mWorkoutViewModel.getWorkout(CalendarHelper().convertToString(sharedViewModel.calendar))
+                .observe(viewLifecycleOwner, Observer { workout ->
+                    adapter.setData(workout)
+                })
+        } else {
+            mWorkoutViewModel.readAllData.observe(viewLifecycleOwner, Observer { workout ->
+                    adapter.setData(workout)
+                })
+        }
 
         root.fab.setOnClickListener{
             currentExercise.curExercise = ""

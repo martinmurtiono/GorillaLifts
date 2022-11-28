@@ -1,12 +1,13 @@
 package com.gorillas.gorillalifts.ui.exerciselogger.fragments.update
 
 import android.app.AlertDialog
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextUtils
 import android.view.*
-import androidx.fragment.app.Fragment
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -16,12 +17,13 @@ import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import kotlinx.android.synthetic.main.fragment_update_workout.*
 import kotlinx.android.synthetic.main.fragment_update_workout.view.*
-import java.lang.Exception
-import java.util.*
+
 
 class updateWorkoutFragment : Fragment() {
 
     private val args by navArgs<updateWorkoutFragmentArgs>()
+
+    private var mediaPlayer: MediaPlayer? = null
 
     private lateinit var mWorkoutViewModel: WorkoutViewModel
 
@@ -90,6 +92,8 @@ class updateWorkoutFragment : Fragment() {
         val builder = AlertDialog.Builder(requireContext()
         )
         builder.setPositiveButton("Yes"){ _, _->
+            mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
+            mediaPlayer?.start()
             mWorkoutViewModel.deleteWorkout(args.currentWorkout)
             Toast.makeText(requireContext(), "Successfully deleted: ${args.currentWorkout.workout}", Toast.LENGTH_SHORT).show()
             findNavController().navigate(R.id.action_updateWorkoutFragment_to_navigation_exerciselogger)

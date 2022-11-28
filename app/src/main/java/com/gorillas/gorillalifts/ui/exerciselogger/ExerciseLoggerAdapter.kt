@@ -35,7 +35,7 @@ class ExerciseLoggerAdapter: RecyclerView.Adapter<ExerciseLoggerAdapter.MyViewHo
         holder.itemView.workout_txt.text = currentItem.workout
         holder.itemView.sets_txt.text = currentItem.numSets.toString()
         holder.itemView.reps_txt.text = currentItem.numReps.toString()
-        holder.itemView.weight_txt.text = currentItem.weight.toString() + " lb"
+        holder.itemView.weight_txt.text = currentItem.weight.toString() + " ${currentItem.unit}"
         val cal: Calendar = Util().convertToCalendar(currentItem.date)
         val weekday: String = SimpleDateFormat("EEEE", Locale.getDefault()).format(cal.time)
         holder.itemView.day_week_txt.text = weekday

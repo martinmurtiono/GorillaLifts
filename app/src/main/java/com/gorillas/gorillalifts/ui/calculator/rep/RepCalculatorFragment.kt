@@ -33,13 +33,17 @@ class RepCalculatorFragment : Fragment() {
             ViewModelProvider(this)[RepCalculatorViewModel::class.java]
 
         //TODO: calculate automatically without pressing a button whenever both fields are filled
-        if (repCalculatorViewModel.weight != 0 && repCalculatorViewModel.numReps != 0) {
+        if (repCalculatorViewModel.weight != 0.0 && repCalculatorViewModel.numReps != 0.0) {
             val list = calculate(repCalculatorViewModel.weight, repCalculatorViewModel.numReps)
             populateTable(list)
         }
 
         // Handle calculate button
         binding.repBtnCalculate.setOnClickListener {
+            // Clear rows if already calculated
+            if (binding.repTable.childCount > 1) {
+                binding.repTable.removeViews(1, binding.repTable.childCount - 1)
+            }
             val weightString: String = binding.inputWeight.text.toString()
             val numRepsString = binding.inputRepAmount.text.toString()
             // Throw error toast message if the inputs are empty and tried to press
@@ -51,11 +55,19 @@ class RepCalculatorFragment : Fragment() {
                 ).show()
             } else {
                 // Input Values
-                repCalculatorViewModel.weight = Integer.parseInt(weightString)
-                repCalculatorViewModel.numReps = Integer.parseInt(numRepsString)
+                repCalculatorViewModel.weight = weightString.toDouble()
+                repCalculatorViewModel.numReps = numRepsString.toDouble()
 
-                val list = calculate(repCalculatorViewModel.weight, repCalculatorViewModel.numReps)
-                populateTable(list)
+                if (repCalculatorViewModel.numReps > 30 || repCalculatorViewModel.numReps < 1) {
+                    Toast.makeText(
+                        context,
+                        "Please enter a rep value between 1-30.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else {
+                    val list = calculate(repCalculatorViewModel.weight, repCalculatorViewModel.numReps)
+                    populateTable(list)
+                }
             }
         }
         return root
@@ -68,9 +80,13 @@ class RepCalculatorFragment : Fragment() {
 
     // Calculates the table of percentages, weights, and repetitions based on a given weight
     // and number of reps
-    private fun calculate(weight: Int, numReps: Int): List<RepItemModel> {
+    private fun calculate(weight: Double, numReps: Double): List<RepItemModel> {
         val arrayOfReps = arrayOf(1, 2, 4, 6, 8, 10, 12 ,16, 20, 24, 30)
-        val maxWeight: Double = weight * 36.0 / (37.0 - numReps)
+        val maxWeight: Double = if (numReps < 10) {
+            weight * (36.0 / (37.0 - numReps))
+        } else {
+            weight * (1 + (numReps / 30))
+        }
         val list = mutableListOf<RepItemModel>()
         for(reps in arrayOfReps) {
             val percent: Int = 100 - (arrayOfReps.indexOf(reps) * 5)

@@ -11,11 +11,13 @@ import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.gorillas.gorillalifts.R
+import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import kotlinx.android.synthetic.main.fragment_add_workout.*
 import kotlinx.android.synthetic.main.fragment_add_workout.view.*
+import java.util.*
 
 class addWorkoutFragment : Fragment() {
     private lateinit var mWorkoutViewModel: WorkoutViewModel
@@ -44,8 +46,9 @@ class addWorkoutFragment : Fragment() {
 
         if(inputCheck(workout, sets, reps)){
             // Create Workout Object
+            val cal = Calendar.getInstance()
             val workout = Workout(0, workout, Integer.parseInt(weight.toString()), Integer.parseInt(reps.toString()),
-                Integer.parseInt(sets.toString()))
+                Integer.parseInt(sets.toString()), CalendarHelper().convertToString(cal), cal.timeInMillis)
             // Add data to database
             mWorkoutViewModel.addWorkout(workout)
             Toast.makeText(requireContext(),  "Successfully added!", Toast.LENGTH_LONG).show()

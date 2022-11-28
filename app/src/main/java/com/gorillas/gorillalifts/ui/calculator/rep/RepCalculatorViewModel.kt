@@ -3,6 +3,6 @@ package com.gorillas.gorillalifts.ui.calculator.rep
 import androidx.lifecycle.ViewModel
 
 class RepCalculatorViewModel : ViewModel() {
-    var weight: Int = 0
-    var numReps: Int = 0
+    var weight: Double = 0.0
+    var numReps: Double = 0.0
 }

@@ -23,8 +23,6 @@ interface WorkoutDao {
     @Query("DELETE FROM workout_table")
     suspend fun deleteAllWorkouts()
 
-    @Query("SELECT * FROM workout_table ORDER BY id ASC")
-
     @Query("SELECT * FROM workout_table ORDER BY timestamp DESC")
 
     fun readAllData(): LiveData<List<Workout>>

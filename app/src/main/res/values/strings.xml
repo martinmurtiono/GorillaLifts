@@ -28,4 +28,21 @@
     <string name="plate10">10/5</string>
     <string name="plate5">5/2.5</string>
     <string name="plate2p5">2.5/1</string>
+    <string name="workout">Workout</string>
+    <string name="sets">Sets</string>
+    <string name="reps">Reps</string>
+    <string name="weight">Weight</string>
+    <string name="update_workout">Update Workout</string>
+    <string name="date">Date</string>
+    <string name="example_workout">Example Workout</string>
+    <string name="ten">10</string>
+    <string name="ten_pounds">10 lbs</string>
+    <string name="x">x</string>
+    <string name="separator">|</string>
+    <string name="monday">Monday</string>
+    <string name="exampleDate">01/01/2022</string>
+    <string name="plus_fab">Plus FAB</string>
+    <string name="calendar_fab">Calendar FAB</string>
+    <string name="set_date">Set Date</string>
+    <string name="view_all">View All</string>
 </resources>

@@ -13,10 +13,19 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.gorillas.gorillalifts.R
+import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.databinding.FragmentCalculatorPlateBinding
+import com.gorillas.gorillalifts.util.Util
 import kotlinx.android.synthetic.main.fragment_calculator_plate.*
 
 class PlateCalculatorFragment : Fragment() {
+    private var p55: String = ""
+    private var p45: String = ""
+    private var p35: String = ""
+    private var p25: String = ""
+    private var p10: String = ""
+    private var p5: String = ""
+    private var p2p5: String = ""
 
     private var _binding: FragmentCalculatorPlateBinding? = null
 
@@ -34,8 +43,12 @@ class PlateCalculatorFragment : Fragment() {
 
         val plateCalculatorViewModel =
             ViewModelProvider(this)[PlateCalculatorViewModel::class.java]
+        val sharedViewModel = ViewModelProvider(requireActivity())[SharedViewModel::class.java]
 
-        binding.inputBarbellWeight.setText("45")
+        // Initialize the plate values
+        setPlateWeights(sharedViewModel)
+
+        binding.inputBarbellWeight.setText(p45)
 
         // If the viewModel is populated, set the views for plates without new calculation
         if (plateCalculatorViewModel.plates.isNotEmpty()) {
@@ -71,6 +84,11 @@ class PlateCalculatorFragment : Fragment() {
                     ).show()
                 } else {
                     val plates = calculatePlates(barbellWeight, totalWeight)
+                    Toast.makeText(
+                        context,
+                        plates.toString(),
+                        Toast.LENGTH_LONG
+                    ).show()
                     plateCalculatorViewModel.plates = plates
                     createPlateImageViews(plates)
                 }
@@ -86,37 +104,59 @@ class PlateCalculatorFragment : Fragment() {
     }
 
     // Function to calculate the number of plates on one side of a barbell, returns a list of ints representing plate weight
-    private fun calculatePlates(barbell: Int, total: Int): MutableList<Int> {
-        val plates = mutableListOf<Int>()
+    private fun calculatePlates(barbell: Int, total: Int): MutableList<String> {
+        val sharedViewModel = ViewModelProvider(requireActivity())[SharedViewModel::class.java]
+
+        val plates = mutableListOf<String>()
         var sideWeight = (total - barbell) / 2
-        repeat(sideWeight / 45) {
-            plates.add(45)
+
+        if (sharedViewModel.has55) {
+            repeat(sideWeight / p55.toInt()) {
+                plates.add(p55)
+            }
+            sideWeight %= p55.toInt()
         }
-        sideWeight %= 45
-        repeat(sideWeight / 35) {
-            plates.add(35)
+        if (sharedViewModel.has45) {
+            repeat(sideWeight / p45.toInt()) {
+                plates.add(p45)
+            }
+            sideWeight %= p45.toInt()
         }
-        sideWeight %= 35
-        repeat(sideWeight / 25) {
-            plates.add(25)
+        if (sharedViewModel.has35) {
+            repeat(sideWeight / p35.toInt()) {
+                plates.add(p35)
+            }
+            sideWeight %= p35.toInt()
         }
-        sideWeight %= 25
-        repeat(sideWeight / 10) {
-            plates.add(10)
+        if (sharedViewModel.has25) {
+            repeat(sideWeight / p25.toInt()) {
+                plates.add(p25)
+            }
+            sideWeight %= p25.toInt()
         }
-        sideWeight %= 10
-        repeat(sideWeight / 5) {
-            plates.add(5)
+        if (sharedViewModel.has10) {
+            repeat(sideWeight / p10.toInt()) {
+                plates.add(p10)
+            }
+            sideWeight %= p10.toInt()
         }
-        sideWeight %= 5
-        if (sideWeight > 0)
-            plates.add(2)
+        if (sharedViewModel.has5) {
+            repeat((sideWeight.toFloat()/ p5.toFloat()).toInt()) {
+                plates.add(p5)
+            }
+            sideWeight %= p5.toFloat().toInt()
+        }
+        if (sharedViewModel.has2p5) {
+            repeat((sideWeight.toFloat()/ p2p5.toFloat()).toInt()) {
+                plates.add(p2p5)
+            }
+        }
         plates.sortDescending()
         return plates
     }
 
     // Creates the image and weight text for a given list of plates.
-    private fun createPlateImageViews(plates: MutableList<Int>) {
+    private fun createPlateImageViews(plates: MutableList<String>) {
         val plateImageLayout = binding.plateImageLayout
         val plateWeightLayout = binding.plateWeightLayout
 
@@ -142,29 +182,33 @@ class PlateCalculatorFragment : Fragment() {
             weightSpace.layoutParams = ViewGroup.LayoutParams(SPACER_WIDTH.toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
 
             when (plate) {
-                45 -> {
+                p55 -> {
+                    plateImage.setImageResource(R.drawable.plate_55lb_25kg)
+                    plateWeight.text = p55
+                }
+                p45 -> {
                     plateImage.setImageResource(R.drawable.plate_45lb_20kg)
-                    plateWeight.text = "45"
+                    plateWeight.text = p45
                 }
-                35 -> {
+                p35 -> {
                     plateImage.setImageResource(R.drawable.plate_35lb_15kg)
-                    plateWeight.text = "35"
+                    plateWeight.text = p35
                 }
-                25 -> {
+                p25 -> {
                     plateImage.setImageResource(R.drawable.plate_25lb_10kg)
-                    plateWeight.text = "25"
+                    plateWeight.text = p25
                 }
-                10 -> {
+                p10 -> {
                     plateImage.setImageResource(R.drawable.plate_10lb_5kg)
-                    plateWeight.text = "10"
+                    plateWeight.text = p10
                 }
-                5 -> {
+                p5 -> {
                     plateImage.setImageResource(R.drawable.plate_5lb_2_5kg)
-                    plateWeight.text = "5"
+                    plateWeight.text = p5
                 }
-                2 -> {
+                p2p5 -> {
                     plateImage.setImageResource(R.drawable.plate_2_5lb_1kg)
-                    plateWeight.text = "2.5"
+                    plateWeight.text = p2p5
                 }
             }
             plateImageLayout.addView(plateImage)
@@ -172,6 +216,17 @@ class PlateCalculatorFragment : Fragment() {
             plateWeightLayout.addView(plateWeight)
             plateWeightLayout.addView(weightSpace)
         }
+    }
+
+    fun setPlateWeights(sharedViewModel: SharedViewModel) {
+        val weightUnit = sharedViewModel.weightUnit
+        p55 = Util().getWeight(getString(R.string.plate55), weightUnit)
+        p45 = Util().getWeight(getString(R.string.plate45), weightUnit)
+        p35 = Util().getWeight(getString(R.string.plate35), weightUnit)
+        p25 = Util().getWeight(getString(R.string.plate25), weightUnit)
+        p10 = Util().getWeight(getString(R.string.plate10), weightUnit)
+        p5 = Util().getWeight(getString(R.string.plate5), weightUnit)
+        p2p5 = Util().getWeight(getString(R.string.plate2p5), weightUnit)
     }
 
     // Clears all the Image/TextViews for the plate calculator

@@ -7,10 +7,9 @@ import android.view.ViewGroup
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.gorillas.gorillalifts.R
-import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
+import com.gorillas.gorillalifts.util.Util
 import kotlinx.android.synthetic.main.logger_recycler.view.*
-import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -37,10 +36,10 @@ class ExerciseLoggerAdapter: RecyclerView.Adapter<ExerciseLoggerAdapter.MyViewHo
         holder.itemView.sets_txt.text = currentItem.numSets.toString()
         holder.itemView.reps_txt.text = currentItem.numReps.toString()
         holder.itemView.weight_txt.text = currentItem.weight.toString() + " lb"
-        val cal: Calendar = CalendarHelper().convertToCalendar(currentItem.date)
+        val cal: Calendar = Util().convertToCalendar(currentItem.date)
         val weekday: String = SimpleDateFormat("EEEE", Locale.getDefault()).format(cal.time)
         holder.itemView.day_week_txt.text = weekday
-        holder.itemView.date_txt.text = CalendarHelper().convertToString(cal)
+        holder.itemView.date_txt.text = Util().convertToString(cal)
 
         holder.itemView.logger_recycler.setOnClickListener {
             val action = ExerciseLoggerFragmentDirections.actionNavigationExerciseloggerToUpdateWorkoutFragment2(currentItem)

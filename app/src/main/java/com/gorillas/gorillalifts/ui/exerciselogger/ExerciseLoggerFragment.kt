@@ -8,17 +8,14 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import com.gorillas.gorillalifts.databinding.FragmentExerciseloggerBinding
 import kotlinx.android.synthetic.main.fragment_exerciselogger.view.*
-import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerAdapter
-import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
+import com.gorillas.gorillalifts.util.Util
 
 
 class ExerciseLoggerFragment : Fragment() {
@@ -54,7 +51,7 @@ class ExerciseLoggerFragment : Fragment() {
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
         // Show workouts for specific date, or all based on isDateSelected
         if (sharedViewModel.isDateSelected) {
-            mWorkoutViewModel.getWorkout(CalendarHelper().convertToString(sharedViewModel.calendar))
+            mWorkoutViewModel.getWorkout(Util().convertToString(sharedViewModel.calendar))
                 .observe(viewLifecycleOwner, Observer { workout ->
                     adapter.setData(workout)
                 })

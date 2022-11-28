@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.gorillas.gorillalifts.R
+import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.util.Util
@@ -62,7 +63,7 @@ class updateWorkoutFragment : Fragment() {
         val cal = Util().convertToCalendar(updateDate.text.toString())
         if(inputCheck(workout, updateSets.text, updateReps.text, updateWeight.text)){
             // Creates Workout Objects
-            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, Util().convertToString(cal), cal.timeInMillis)
+            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, Util().convertToString(cal), cal.timeInMillis, args.currentWorkout.unit)
             // Update Current Workout
             mWorkoutViewModel.updateWorkout(updatedWorkout)
             Toast.makeText(requireContext(), "Updated Successfully!", Toast.LENGTH_SHORT).show()

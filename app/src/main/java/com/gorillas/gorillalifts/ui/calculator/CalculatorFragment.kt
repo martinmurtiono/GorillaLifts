@@ -26,10 +26,9 @@ class CalculatorFragment : Fragment() {
         val root: View = binding.root
 
         // navigate to calculators on button clicks
-        binding.repBtn.setOnClickListener {
+        binding.repButton.setOnClickListener {
             findNavController().navigate(R.id.action_navigation_calculator_to_navigation_calculator_rep)
         }
-
         binding.plateButton.setOnClickListener {
             findNavController().navigate(R.id.action_navigation_calculator_to_navigation_calculator_plate)
         }

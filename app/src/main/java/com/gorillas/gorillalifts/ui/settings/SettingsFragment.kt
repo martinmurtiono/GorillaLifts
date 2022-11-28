@@ -157,6 +157,6 @@ class SettingsFragment: Fragment() {
         editor.putString("weightUnit", sharedViewModel.weightUnit)
         editor.apply()
         setWeightPlates(sharedViewModel)
-        PlateCalculatorFragment().setPlateWeights(sharedViewModel)
+        context?.let { PlateCalculatorFragment().setPlateWeights(sharedViewModel, it) }
     }
 }

@@ -14,8 +14,6 @@
     <string name="image">image</string>
     <string name="add_workout">Add Workout</string>
     <string name="logger">Logger</string>
-    <string name="calculator_rep_btn">One Rep Max Calculator</string>
-    <string name="calculator_plate_btn">Plate Calculator</string>
     <string name="rep_weight">Weight:</string>
     <string name="rep_amount">Number of Reps:</string>
     <string name="weight_key">WEIGHT_KEY</string>

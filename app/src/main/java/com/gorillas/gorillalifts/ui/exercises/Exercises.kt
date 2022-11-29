@@ -59,8 +59,8 @@ object Exercises {
             "https://www.youtube.com/watch?v=dX_nSOOJIsE",
             "Chest, Triceps",
             "Grasp the parallel bars and hop up so your arms are straight. Lean forward at about " +
-                    "a 45-degree angle so your legs are vertical." +
-                    "Slowly bend your elbows to lower your body into the Dip until your upper arms are about" +
+                    "a 45-degree angle so your legs are vertical. " +
+                    "Slowly bend your elbows to lower your body into the dip until your upper arms are about" +
                     " parallel to the ground. Keep your elbows tight to your body. " +
                     "Straighten your arms to drive your body up to the starting position. (Source: stack.com)"
 
@@ -108,7 +108,7 @@ object Exercises {
             "Shoulders",
             "Stand or sit with a dumbbell in each hand at your sides. Keep your back " +
                     "straight, brace your core, and then slowly lift the weights out to the side" +
-                    " until your arms are parallel with the floor, with the elbow slightly bent." +
+                    " until your arms are parallel with the floor with the elbow slightly bent." +
                     " Then lower them back down. (Source: coachmag.co.uk)"
 
         ),
@@ -129,8 +129,8 @@ object Exercises {
             "Bicep Curl",
             "https://www.youtube.com/watch?v=ykJmrZ5v0Oo",
             "Biceps",
-            "Begin standing tall with your feet about hip-width apart. Keep your abdominal muscles engaged." +
-                    "Hold one dumbbell in each hand. Let your arms relax down at the sides of your body" +
+            "Begin standing tall with your feet about hip-width apart. Keep your abdominal muscles engaged. " +
+                    "Hold one dumbbell in each hand. Let your arms relax down at the sides of your body. " +
                     "Keep your upper arms stable and shoulders relaxed, bend at the elbow and lift the " +
                     "weights so that the dumbbells approach your shoulders. " +
                     "(Source: verywellfit.com)"

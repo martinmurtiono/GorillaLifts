@@ -1,6 +1,7 @@
 package com.gorillas.gorillalifts.ui.exerciselogger
 
 import android.app.AlertDialog
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.*
 import android.widget.Toast
@@ -8,22 +9,20 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import com.gorillas.gorillalifts.databinding.FragmentExerciseloggerBinding
 import kotlinx.android.synthetic.main.fragment_exerciselogger.view.*
-import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerAdapter
-import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
-
+import com.gorillas.gorillalifts.util.Util
 
 class ExerciseLoggerFragment : Fragment() {
 
     private lateinit var mWorkoutViewModel: WorkoutViewModel
+
+    private var mediaPlayer: MediaPlayer? = null
 
     private var _binding: FragmentExerciseloggerBinding? = null
 
@@ -52,16 +51,15 @@ class ExerciseLoggerFragment : Fragment() {
 
         //WorkoutViewModel
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
-        // Show workouts for specific date, or all based on isDateSelected
         if (sharedViewModel.isDateSelected) {
-            mWorkoutViewModel.getWorkout(CalendarHelper().convertToString(sharedViewModel.calendar))
+            mWorkoutViewModel.getWorkout(Util().convertToString(sharedViewModel.calendar))
                 .observe(viewLifecycleOwner, Observer { workout ->
                     adapter.setData(workout)
                 })
         } else {
             mWorkoutViewModel.readAllData.observe(viewLifecycleOwner, Observer { workout ->
-                    adapter.setData(workout)
-                })
+                adapter.setData(workout)
+            })
         }
 
         root.fab.setOnClickListener{
@@ -85,7 +83,7 @@ class ExerciseLoggerFragment : Fragment() {
 //            ): Boolean {
 //                return false
 //            }
-//
+
 //            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
 //                val pos = viewHolder.adapterPosition
 //                val workout =
@@ -93,7 +91,7 @@ class ExerciseLoggerFragment : Fragment() {
 //            }
 //
 //        }
-
+//
 
 
 //        val swipeToDeleteCallback = object: SwipeToDeleteCallback() {
@@ -123,6 +121,9 @@ class ExerciseLoggerFragment : Fragment() {
     private fun deleteAllUsers() {
         val builder = AlertDialog.Builder(requireContext())
         builder.setPositiveButton("Yes"){ _, _->
+            mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
+            //mediaPlayer?.setVolume(50.0, 50.00)
+            mediaPlayer?.start()
             mWorkoutViewModel.deleteAllWorkouts()
             Toast.makeText(requireContext(), "Successfully deleted everything!", Toast.LENGTH_SHORT).show()
         }

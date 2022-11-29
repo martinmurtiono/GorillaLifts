@@ -1,27 +1,29 @@
 package com.gorillas.gorillalifts.ui.exerciselogger.fragments.update
 
 import android.app.AlertDialog
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextUtils
 import android.view.*
-import androidx.fragment.app.Fragment
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.gorillas.gorillalifts.R
-import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
+import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
+import com.gorillas.gorillalifts.util.Util
 import kotlinx.android.synthetic.main.fragment_update_workout.*
 import kotlinx.android.synthetic.main.fragment_update_workout.view.*
-import java.lang.Exception
-import java.util.*
 
 class updateWorkoutFragment : Fragment() {
 
     private val args by navArgs<updateWorkoutFragmentArgs>()
+
+    private var mediaPlayer: MediaPlayer? = null
 
     private lateinit var mWorkoutViewModel: WorkoutViewModel
 
@@ -54,14 +56,14 @@ class updateWorkoutFragment : Fragment() {
         val sets = Integer.parseInt(updateSets.text.toString())
         val reps = Integer.parseInt(updateReps.text.toString())
         val weight = Integer.parseInt(updateWeight.text.toString())
-        if (!CalendarHelper().isValidDate(updateDate.text.toString())) {
+        if (!Util().isValidDate(updateDate.text.toString())) {
             Toast.makeText(requireContext(), "Please enter a valid date in MM/DD/YYYY format..", Toast.LENGTH_LONG).show()
             return
         }
-        val cal = CalendarHelper().convertToCalendar(updateDate.text.toString())
+        val cal = Util().convertToCalendar(updateDate.text.toString())
         if(inputCheck(workout, updateSets.text, updateReps.text, updateWeight.text)){
             // Creates Workout Objects
-            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, CalendarHelper().convertToString(cal), cal.timeInMillis)
+            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, Util().convertToString(cal), cal.timeInMillis, args.currentWorkout.unit)
             // Update Current Workout
             mWorkoutViewModel.updateWorkout(updatedWorkout)
             Toast.makeText(requireContext(), "Updated Successfully!", Toast.LENGTH_SHORT).show()
@@ -90,6 +92,8 @@ class updateWorkoutFragment : Fragment() {
         val builder = AlertDialog.Builder(requireContext()
         )
         builder.setPositiveButton("Yes"){ _, _->
+            mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
+            mediaPlayer?.start()
             mWorkoutViewModel.deleteWorkout(args.currentWorkout)
             Toast.makeText(requireContext(), "Successfully deleted: ${args.currentWorkout.workout}", Toast.LENGTH_SHORT).show()
             findNavController().navigate(R.id.action_updateWorkoutFragment_to_navigation_exerciselogger)

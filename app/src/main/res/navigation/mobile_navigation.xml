@@ -84,4 +84,11 @@
             android:id="@+id/action_calendarFragment_to_navigation_exerciselogger"
             app:destination="@id/navigation_exerciselogger" />
     </fragment>
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.gorillas.gorillalifts.ui.settings.SettingsFragment"
+        android:label="@string/title_settings"
+        tools:layout="@layout/fragment_settings">
+    </fragment>
 </navigation>

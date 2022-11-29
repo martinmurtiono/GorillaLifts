@@ -62,6 +62,7 @@ class ExerciseAdapter(
         return ExerciseCardViewHolder(adapterLayout)
     }
 
+
     override fun getItemCount(): Int {  // Return size of the Exercise list
         return Exercise.size
     }

@@ -57,13 +57,15 @@ class updateWorkoutFragment : Fragment() {
         val reps = Integer.parseInt(updateReps.text.toString())
         val weight = Integer.parseInt(updateWeight.text.toString())
         if (!Util().isValidDate(updateDate.text.toString())) {
-            Toast.makeText(requireContext(), "Please enter a valid date in MM/DD/YYYY format..", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), "Please enter a valid date in MM/DD/YYYY format.", Toast.LENGTH_LONG).show()
             return
         }
         val cal = Util().convertToCalendar(updateDate.text.toString())
         if(inputCheck(workout, updateSets.text, updateReps.text, updateWeight.text)){
             // Creates Workout Objects
             val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, Util().convertToString(cal), cal.timeInMillis, args.currentWorkout.unit)
+            mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
+            mediaPlayer?.start()
             // Update Current Workout
             mWorkoutViewModel.updateWorkout(updatedWorkout)
             Toast.makeText(requireContext(), "Updated Successfully!", Toast.LENGTH_SHORT).show()
@@ -92,6 +94,7 @@ class updateWorkoutFragment : Fragment() {
         val builder = AlertDialog.Builder(requireContext()
         )
         builder.setPositiveButton("Yes"){ _, _->
+            // Pop sound
             mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
             mediaPlayer?.start()
             mWorkoutViewModel.deleteWorkout(args.currentWorkout)

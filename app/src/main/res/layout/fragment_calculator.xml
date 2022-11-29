@@ -1,27 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.calculator.CalculatorButtonFragment">
+    tools:context=".ui.calculator.CalculatorFragment">
 
     <Button
-        android:id="@+id/rep_btn"
+        android:id="@+id/rep_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/calculator_rep_btn"
         android:textColor="@color/white"
+        android:text="@string/title_calculator_rep"
         android:minWidth="@dimen/calculator_btn_width"
-        app:layout_constraintStart_toStartOf="@id/plate_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/plate_button"/>
 
     <Button
         android:id="@+id/plate_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/calculator_plate_btn"
         android:textColor="@color/white"
+        android:text="@string/title_calculator_plate"
         android:minWidth="@dimen/calculator_btn_width"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

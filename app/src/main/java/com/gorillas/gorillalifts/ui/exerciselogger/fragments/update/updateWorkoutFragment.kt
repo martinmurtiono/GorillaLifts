@@ -12,12 +12,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.gorillas.gorillalifts.R
-import com.gorillas.gorillalifts.ui.exerciselogger.fragments.calendar.CalendarHelper
+import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
+import com.gorillas.gorillalifts.util.Util
 import kotlinx.android.synthetic.main.fragment_update_workout.*
 import kotlinx.android.synthetic.main.fragment_update_workout.view.*
-
 
 class updateWorkoutFragment : Fragment() {
 
@@ -56,14 +56,14 @@ class updateWorkoutFragment : Fragment() {
         val sets = Integer.parseInt(updateSets.text.toString())
         val reps = Integer.parseInt(updateReps.text.toString())
         val weight = Integer.parseInt(updateWeight.text.toString())
-        if (!CalendarHelper().isValidDate(updateDate.text.toString())) {
+        if (!Util().isValidDate(updateDate.text.toString())) {
             Toast.makeText(requireContext(), "Please enter a valid date in MM/DD/YYYY format.", Toast.LENGTH_LONG).show()
             return
         }
-        val cal = CalendarHelper().convertToCalendar(updateDate.text.toString())
+        val cal = Util().convertToCalendar(updateDate.text.toString())
         if(inputCheck(workout, updateSets.text, updateReps.text, updateWeight.text)){
             // Creates Workout Objects
-            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, CalendarHelper().convertToString(cal), cal.timeInMillis)
+            val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, Util().convertToString(cal), cal.timeInMillis, args.currentWorkout.unit)
             mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
             mediaPlayer?.start()
             // Update Current Workout

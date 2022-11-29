@@ -16,4 +16,5 @@ data class Workout (
     val numSets: Int,
     val date: String,
     val timestamp: Long,
+    val unit: String
 ): Parcelable

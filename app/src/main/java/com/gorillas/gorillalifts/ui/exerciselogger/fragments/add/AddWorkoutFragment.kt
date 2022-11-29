@@ -1,5 +1,6 @@
 package com.gorillas.gorillalifts.ui.exerciselogger.fragments.add
 
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextUtils
@@ -21,6 +22,8 @@ import java.util.*
 
 class addWorkoutFragment : Fragment() {
     private lateinit var mWorkoutViewModel: WorkoutViewModel
+
+    private var mediaPlayer: MediaPlayer? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -49,6 +52,9 @@ class addWorkoutFragment : Fragment() {
             val cal = Calendar.getInstance()
             val workout = Workout(0, workout, Integer.parseInt(weight.toString()), Integer.parseInt(reps.toString()),
                 Integer.parseInt(sets.toString()), CalendarHelper().convertToString(cal), cal.timeInMillis)
+            // pop sound
+            mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)
+            mediaPlayer?.start()
             // Add data to database
             mWorkoutViewModel.addWorkout(workout)
             Toast.makeText(requireContext(),  "Successfully added!", Toast.LENGTH_LONG).show()

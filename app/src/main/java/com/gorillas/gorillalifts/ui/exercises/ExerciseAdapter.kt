@@ -3,16 +3,22 @@ package com.gorillas.gorillalifts.ui.exercises
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.transition.AutoTransition
+import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.FragmentManager
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.gorillas.gorillalifts.R
 import com.gorillas.gorillalifts.ui.exercises.currentExercise.curExercise
+import java.util.*
+import kotlin.collections.ArrayList
 
 
 /**
@@ -41,8 +47,11 @@ class ExerciseAdapter(
         val group: TextView? = view!!.findViewById(R.id.exercise_group)
         val add: FloatingActionButton? = view!!.findViewById(R.id.exercise_add2)
         val video: FloatingActionButton? =  view!!.findViewById(R.id.exercise_video)
+        val description: TextView? =  view!!.findViewById(R.id.exercise_description)
+        val expand: FloatingActionButton? =  view!!.findViewById(R.id.expand)
         val search: SearchView? = view!!.findViewById(R.id.search)
-
+        var small_card: ConstraintLayout = view!!.findViewById(R.id.small_card)
+        var big_card: ConstraintLayout = view!!.findViewById(R.id.big_card)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExerciseCardViewHolder {
@@ -68,12 +77,12 @@ class ExerciseAdapter(
         ): FilterResults {
 
             val filtered: ArrayList<ExerciseModel> = ArrayList()
-            if (constraint.isNullOrEmpty()) {
-                filtered.addAll(Exercise)
+            if (constraint == null || constraint.isEmpty()) {
+                Exercise.let {filtered.addAll(it)}
             } else {
                 val input = constraint.toString().trim().lowercase()
                 Exercise.forEach {
-                    if (it.name.contains(input, true)) {
+                    if (it.name.lowercase(Locale.ROOT).contains(input)) {
                         filtered.add(it)
                     } else if (it.group.contains(input, true)) {
                         filtered.add(it)
@@ -84,8 +93,6 @@ class ExerciseAdapter(
             result.values = filtered
             return result
         }
-
-
 
         override fun publishResults(constraint: CharSequence?, result: FilterResults?) {
             if (result?.values is ArrayList<*>){
@@ -105,6 +112,21 @@ class ExerciseAdapter(
         val resources = context?.resources
         holder.link?.text = resources?.getString(R.string.exercise_link, data.link)
         holder.group?.text = data.group
+        holder.description?.text = data.desc
+        holder.big_card.visibility = View.GONE
+
+        holder.expand?.setOnClickListener{
+            if(holder.big_card.visibility == View.VISIBLE){
+                TransitionManager.beginDelayedTransition(holder.small_card, AutoTransition())
+                holder.big_card.visibility = View.GONE
+                holder.expand.setImageResource(R.drawable.down)
+
+            } else {
+                TransitionManager.beginDelayedTransition(holder.small_card, AutoTransition())
+                holder.big_card.visibility = View.VISIBLE
+                holder.expand.setImageResource(R.drawable.up)
+            }
+        }
 
         // Open url on click
         holder.video?.setOnClickListener{
@@ -112,31 +134,11 @@ class ExerciseAdapter(
             context?.startActivity(intent)
         }
 
-
         // add Exercise to log
         holder.add?.setOnClickListener{
             curExercise = holder.name?.text
             val action = ExercisesFragmentDirections.actionNavigationExercisesToAddWorkoutFragment()
             holder.add.findNavController().navigate(action)
         }
-        holder.search?.setOnQueryTextListener(object: SearchView.OnQueryTextListener{
-            override fun onQueryTextSubmit(input: String?): Boolean {
-                getFilter()?.filter(input)
-                return true
-            }
-
-            override fun onQueryTextChange(newInput: String?): Boolean {
-                getFilter()?.filter(newInput)
-                return true
-            }
-
-        })
-
-
-
-
-
     }
-
-
 }

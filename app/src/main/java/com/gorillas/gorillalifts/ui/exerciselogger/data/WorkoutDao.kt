@@ -25,5 +25,6 @@ interface WorkoutDao {
 
     @Query("SELECT * FROM workout_table ORDER BY timestamp DESC")
 
+
     fun readAllData(): LiveData<List<Workout>>
 }

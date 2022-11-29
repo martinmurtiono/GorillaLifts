@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.gorillas.gorillalifts.databinding.FragmentExercisesBinding
 import android.view.Menu
 import android.view.MenuInflater
+import android.widget.SearchView
 import com.gorillas.gorillalifts.R
 
 class ExercisesFragment : Fragment() {
@@ -29,21 +30,38 @@ class ExercisesFragment : Fragment() {
 
         _binding = FragmentExercisesBinding.inflate(inflater, container, false)
         val root: View = binding.root
+
         binding.verticalRecyclerView.adapter = ExerciseAdapter(
             binding.verticalRecyclerView.context
         )
-        binding.verticalRecyclerView.setHasFixedSize(true)
-
-        setHasOptionsMenu(true)
+        searchFilter()
+        //setHasOptionsMenu(true)
         return root
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater){
+
         inflater.inflate(R.menu.search_menu, menu)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    fun searchFilter(){
+        val searchBar: SearchView? = binding.root.findViewById(R.id.search)
+        searchBar?.setOnQueryTextListener(object: SearchView.OnQueryTextListener{
+            override fun onQueryTextSubmit(input: String?): Boolean {
+                (binding.verticalRecyclerView.adapter as ExerciseAdapter)?.getFilter()?.filter(input)
+                return true
+            }
+
+            override fun onQueryTextChange(newInput: String?): Boolean {
+                (binding.verticalRecyclerView.adapter as ExerciseAdapter)?.getFilter()?.filter(newInput)
+                return true
+            }
+
+        })
     }
 }

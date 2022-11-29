@@ -51,7 +51,7 @@
             android:layout_marginBottom="16dp"
             android:clickable="true"
             android:contentDescription="Add"
-            app:backgroundTint="@color/purple_500"
+            app:backgroundTint="@color/maroon"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
 
@@ -75,12 +75,12 @@
             android:layout_marginBottom="8dp"
             android:clickable="true"
             android:contentDescription="Expand to show details."
-            app:backgroundTint="@color/purple_500"
+            app:backgroundTint="@color/maroon"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/down"
-            app:tint="@color/white"/>
+            app:tint="@color/white" />
 
         <TextView
             android:id="@+id/exercise_link"

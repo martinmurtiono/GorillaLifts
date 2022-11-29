@@ -11,6 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/calculator_rep_btn"
+        android:textColor="@color/white"
         android:minWidth="@dimen/calculator_btn_width"
         app:layout_constraintStart_toStartOf="@id/plate_button"
         app:layout_constraintBottom_toTopOf="@id/plate_button"/>
@@ -20,6 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/calculator_plate_btn"
+        android:textColor="@color/white"
         android:minWidth="@dimen/calculator_btn_width"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

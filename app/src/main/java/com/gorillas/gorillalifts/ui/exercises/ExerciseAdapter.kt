@@ -30,8 +30,6 @@ class ExerciseAdapter(
     // Initialize list of exercises
     var Exercise = ArrayList(Exercises.exercises)
 
-
-
     /**
      * Initialize view elements
      */
@@ -54,6 +52,7 @@ class ExerciseAdapter(
         // Return inflated layout
         return ExerciseCardViewHolder(adapterLayout)
     }
+
 
     override fun getItemCount(): Int {  // Return size of the Exercise list
         return Exercise.size

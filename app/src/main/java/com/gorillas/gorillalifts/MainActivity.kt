@@ -22,6 +22,7 @@ import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.gorillas.gorillalifts.kiosk.KioskMode
 import com.gorillas.gorillalifts.ui.exerciselogger.ExerciseLoggerViewModel
 import com.gorillas.gorillalifts.ui.settings.SettingsFragment
 
@@ -53,6 +54,18 @@ class MainActivity : AppCompatActivity() {
             NavigationUI.onNavDestinationSelected(item, navController)
             return@setOnItemSelectedListener true
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Browser demo only: pins the app to the screen when the emulator made it device owner.
+        KioskMode.enterIfDeviceOwner(this)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Dialogs and the keyboard can bring the system bars back: hide them again.
+        if (hasFocus) KioskMode.hideSystemBarsIfDeviceOwner(this)
     }
 
     // Provides return arrow function

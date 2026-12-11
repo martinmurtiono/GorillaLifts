@@ -16,8 +16,7 @@ import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.util.Util
-import kotlinx.android.synthetic.main.fragment_update_workout.*
-import kotlinx.android.synthetic.main.fragment_update_workout.view.*
+import com.gorillas.gorillalifts.databinding.FragmentUpdateWorkoutBinding
 
 class updateWorkoutFragment : Fragment() {
 
@@ -27,41 +26,50 @@ class updateWorkoutFragment : Fragment() {
 
     private lateinit var mWorkoutViewModel: WorkoutViewModel
 
+    private var _binding: FragmentUpdateWorkoutBinding? = null
+    // Only valid between onCreateView and onDestroyView.
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        val view = inflater.inflate(R.layout.fragment_update_workout, container, false)
+        _binding = FragmentUpdateWorkoutBinding.inflate(inflater, container, false)
 
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
 
-        view.updateWorkout.setText(args.currentWorkout.workout)
-        view.updateWeight.setText(args.currentWorkout.weight.toString())
-        view.updateReps.setText(args.currentWorkout.numReps.toString())
-        view.updateSets.setText(args.currentWorkout.numSets.toString())
-        view.updateDate.setText(args.currentWorkout.date)
+        binding.updateWorkout.setText(args.currentWorkout.workout)
+        binding.updateWeight.setText(args.currentWorkout.weight.toString())
+        binding.updateReps.setText(args.currentWorkout.numReps.toString())
+        binding.updateSets.setText(args.currentWorkout.numSets.toString())
+        binding.updateDate.setText(args.currentWorkout.date)
 
-        view.updateButton.setOnClickListener{
+        binding.updateButton.setOnClickListener{
             updateItem()
         }
 
         //Add menu
         setHasOptionsMenu(true)
-        return view
+        return binding.root
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun updateItem(){
-        val workout = updateWorkout.text.toString()
-        val sets = Integer.parseInt(updateSets.text.toString())
-        val reps = Integer.parseInt(updateReps.text.toString())
-        val weight = Integer.parseInt(updateWeight.text.toString())
-        if (!Util().isValidDate(updateDate.text.toString())) {
+        val workout = binding.updateWorkout.text.toString()
+        val sets = Integer.parseInt(binding.updateSets.text.toString())
+        val reps = Integer.parseInt(binding.updateReps.text.toString())
+        val weight = Integer.parseInt(binding.updateWeight.text.toString())
+        if (!Util().isValidDate(binding.updateDate.text.toString())) {
             Toast.makeText(requireContext(), "Please enter a valid date in MM/DD/YYYY format.", Toast.LENGTH_LONG).show()
             return
         }
-        val cal = Util().convertToCalendar(updateDate.text.toString())
-        if(inputCheck(workout, updateSets.text, updateReps.text, updateWeight.text)){
+        val cal = Util().convertToCalendar(binding.updateDate.text.toString())
+        if(inputCheck(workout, binding.updateSets.text, binding.updateReps.text, binding.updateWeight.text)){
             // Creates Workout Objects
             val updatedWorkout = Workout(args.currentWorkout.id, workout, weight, reps, sets, Util().convertToString(cal), cal.timeInMillis, args.currentWorkout.unit)
             mediaPlayer = MediaPlayer.create(this.context, R.raw.pop_sound)

@@ -15,7 +15,6 @@ import com.gorillas.gorillalifts.SharedViewModel
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import com.gorillas.gorillalifts.databinding.FragmentExerciseloggerBinding
-import kotlinx.android.synthetic.main.fragment_exerciselogger.view.*
 import com.gorillas.gorillalifts.util.Util
 
 class ExerciseLoggerFragment : Fragment() {
@@ -45,7 +44,7 @@ class ExerciseLoggerFragment : Fragment() {
 
         // RecyclerView
         val adapter = ExerciseLoggerAdapter()
-        val recyclerView = root.loggerRecycler
+        val recyclerView = binding.loggerRecycler
         recyclerView.adapter = adapter
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
@@ -62,12 +61,12 @@ class ExerciseLoggerFragment : Fragment() {
             })
         }
 
-        root.fab.setOnClickListener{
+        binding.fab.setOnClickListener{
             currentExercise.curExercise = ""
             findNavController().navigate(R.id.action_navigation_exerciselogger_to_addWorkoutFragment)
         }
 
-        root.fab2.setOnClickListener{
+        binding.fab2.setOnClickListener{
             findNavController().navigate(R.id.action_navigation_exerciselogger_to_calendarFragment)
         }
 

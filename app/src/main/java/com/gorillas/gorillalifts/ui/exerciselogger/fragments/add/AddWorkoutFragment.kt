@@ -17,8 +17,7 @@ import com.gorillas.gorillalifts.ui.exerciselogger.model.Workout
 import com.gorillas.gorillalifts.ui.exerciselogger.viewmodel.WorkoutViewModel
 import com.gorillas.gorillalifts.ui.exercises.currentExercise
 import com.gorillas.gorillalifts.util.Util
-import kotlinx.android.synthetic.main.fragment_add_workout.*
-import kotlinx.android.synthetic.main.fragment_add_workout.view.*
+import com.gorillas.gorillalifts.databinding.FragmentAddWorkoutBinding
 import java.util.*
 
 class addWorkoutFragment : Fragment() {
@@ -26,28 +25,37 @@ class addWorkoutFragment : Fragment() {
 
     private var mediaPlayer: MediaPlayer? = null
 
+    private var _binding: FragmentAddWorkoutBinding? = null
+    // Only valid between onCreateView and onDestroyView.
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        val view =  inflater.inflate(R.layout.fragment_add_workout, container, false)
+        _binding = FragmentAddWorkoutBinding.inflate(inflater, container, false)
 
         mWorkoutViewModel = ViewModelProvider(this).get(WorkoutViewModel::class.java)
 
-        view.addWorkoutText.setText(currentExercise.curExercise)
-        view.addButton.setOnClickListener {
+        binding.addWorkoutText.setText(currentExercise.curExercise)
+        binding.addButton.setOnClickListener {
             insertDataToDatabase()
         }
-        return view
+        return binding.root
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun insertDataToDatabase() {
         val sharedViewModel = ViewModelProvider(requireActivity())[SharedViewModel::class.java]
-        val workout = addWorkoutText.text.toString()
-        val sets = addSets.text
-        val reps = addReps.text
-        val weight = addWeight.text
+        val workout = binding.addWorkoutText.text.toString()
+        val sets = binding.addSets.text
+        val reps = binding.addReps.text
+        val weight = binding.addWeight.text
 
         if(inputCheck(workout, sets, reps)){
             // Create Workout Object

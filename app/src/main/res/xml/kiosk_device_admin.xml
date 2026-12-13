@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Device-owner policies used only by the browser demo (see kiosk/KioskMode.kt). No special policies are needed. -->
+<device-admin>
+    <uses-policies />
+</device-admin>
